@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "site",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "C:\\Users\\CHINAM~1\\AppData\\Local\\Temp\\claude\\dba6466987972d31\\5f50112d-a1b1-4ed2-a455-8b965ef5e886\\scratchpad\\serve.ps1"],
+      "port": 8765
+    }
+  ]
+}

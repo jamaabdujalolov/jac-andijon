@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Kunduzgi/tungi rejim: sahifa chizilishidan oldin qo'llanadi (oq "yaltirash" bo'lmasligi uchun) -->
+<script>try{var m=localStorage.getItem("theme");if(m!=="dark"&&m!=="light")m=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=m}catch(e){}</script>
+<title>JAC MOTORS Andijon — Avtomobillar, narxlar, test drayv</title>
+<meta name="description" content="JAC MOTORS Andijon filiali: JAC M3, M4, Sunray, T8, T9, RF8, JS8 avtomobillari. Narxlar, avtokredit, muddatli to'lov va bepul test drayv. Tel: +998 74 200 70 70">
+<link rel="icon" href="assets/logo-blue.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="home" data-base="">
+
+<!-- =========================================================
+     Matnlar: assets/i18n.js (uz / ru / en / zh). HTML da faqat kalit: data-i18n="kalit".
+     Header va footer: assets/common.js (renderChrome) chizadi.
+     Avtomobillar: data/models.js
+     ========================================================= -->
+
+<header class="header" id="header"></header>
+
+<!-- ======================= HERO ======================= -->
+<!-- Slayder: har 4 soniyada avtomobil almashadi. Matnlar JS dagi HERO_SLIDES ro'yxatida. -->
+<section class="hero" id="home" aria-roledescription="carousel" data-i18n-aria="hero.aria">
+  <h1 class="sr-only" data-i18n="hero.h1"></h1>
+  <div class="hero-slides" id="heroSlides"></div>
+  <div class="hero-controls container">
+    <div class="hero-dots" id="heroDots"></div>
+    <div class="hero-nav">
+      <span class="hero-count" id="heroCount">01 / 09</span>
+      <button class="hero-arrow" id="heroPrev" data-i18n-aria="aria.prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <button class="hero-arrow" id="heroNext" data-i18n-aria="aria.next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= MODELLAR ======================= -->
+<section id="models">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-i18n="models.eyebrow"></span>
+      <h2 data-i18n="models.title"></h2>
+      <p data-i18n="models.text"></p>
+    </div>
+    <div class="filters" id="filters">
+      <button class="filter active" data-filter="all" data-i18n="filter.all"></button>
+      <button class="filter" data-filter="passenger" data-i18n="filter.passenger"></button>
+      <button class="filter" data-filter="pickup" data-i18n="filter.pickup"></button>
+      <button class="filter" data-filter="commercial" data-i18n="filter.commercial"></button>
+    </div>
+    <div class="cars" id="cars"></div>
+  </div>
+</section>
+
+<!-- ======================= AFZALLIKLAR ======================= -->
+<section id="why">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-i18n="why.eyebrow"></span>
+      <h2 data-i18n="why.title"></h2>
+    </div>
+    <!-- Kartalar JS dagi FEATURES ro'yxatidan chiziladi. -->
+    <div class="features" id="features"></div>
+  </div>
+</section>
+
+<!-- ======================= YANGILIKLAR ======================= -->
+<!-- Kartalar JS dagi NEWS ro'yxatidan chiziladi. -->
+<section id="news">
+  <div class="container">
+    <div class="news-head reveal">
+      <span class="eyebrow" data-i18n="news.eyebrow"></span>
+      <h2 data-i18n="news.title"></h2>
+    </div>
+    <div class="news-grid" id="newsGrid"></div>
+  </div>
+</section>
+
+<!-- ======================= TO'LOV TURLARI ======================= -->
+<section id="payment">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-i18n="pay.eyebrow"></span>
+      <h2 data-i18n="pay.title"></h2>
+      <p data-i18n="pay.text"></p>
+    </div>
+    <!-- 4 ta karta: bosilganda o'sha to'lov turi ochiladi -->
+    <div class="pay-cards" id="payTabs">
+      <button type="button" class="pay-card" data-pay="cash">
+        <b data-i18n="pay.cash"></b>
+        <span data-i18n="pay.cash.short"></span>
+        <small><em data-i18n="pay.fit"></em> <i data-i18n="pay.cash.fit"></i></small>
+      </button>
+      <button type="button" class="pay-card active" data-pay="installment">
+        <b data-i18n="pay.inst"></b>
+        <span data-i18n="pay.inst.short"></span>
+        <small><em data-i18n="pay.fit"></em> <i data-i18n="pay.inst.fit"></i></small>
+      </button>
+      <button type="button" class="pay-card" data-pay="credit">
+        <b data-i18n="pay.credit"></b>
+        <span data-i18n="pay.credit.short"></span>
+        <small><em data-i18n="pay.fit"></em> <i data-i18n="pay.credit.fit"></i></small>
+      </button>
+      <button type="button" class="pay-card" data-pay="leasing">
+        <b data-i18n="pay.leasing"></b>
+        <span data-i18n="pay.lease.short"></span>
+        <small><em data-i18n="pay.fit"></em> <i data-i18n="pay.lease.fit"></i></small>
+      </button>
+    </div>
+
+    <!-- Muddatli to'lov va Avtokredit — bitta umumiy kalkulyator -->
+    <div class="pay-panel wide active" data-panel="finance">
+      <div class="pay-split">
+        <div class="pay-info">
+          <div data-mode-only="installment">
+            <h3 data-i18n="pay.inst"></h3>
+            <p data-i18n="inst.how.p"></p>
+            <ul class="check-list">
+              <li data-i18n="inst.l1"></li>
+              <li data-i18n="inst.l2"></li>
+              <li data-i18n="inst.l4"></li>
+            </ul>
+            <details class="pay-acc">
+              <summary data-i18n="h.docs"></summary>
+              <ul class="check-list"><li data-i18n="credit.d1"></li></ul>
+            </details>
+            <details class="pay-acc">
+              <summary data-i18n="h.how"></summary>
+              <ol class="num-list">
+                <li data-i18n="inst.s1"></li>
+                <li data-i18n="inst.s2"></li>
+                <li data-i18n="inst.s3"></li>
+                <li data-i18n="inst.s4"></li>
+                <li data-i18n="inst.s5"></li>
+              </ol>
+            </details>
+          </div>
+          <div data-mode-only="credit" hidden>
+            <h3 data-i18n="pay.credit"></h3>
+            <p data-i18n="credit.p"></p>
+            <ul class="check-list">
+              <li data-i18n="credit.a1"></li>
+              <li data-i18n="credit.a2"></li>
+              <li data-i18n="credit.a3"></li>
+            </ul>
+            <details class="pay-acc">
+              <summary data-i18n="h.docs"></summary>
+              <ul class="check-list">
+                <li data-i18n="credit.d1"></li>
+                <li data-i18n="credit.d2"></li>
+                <li data-i18n="credit.d3"></li>
+                <li data-i18n="credit.d4"></li>
+              </ul>
+            </details>
+            <details class="pay-acc">
+              <summary data-i18n="h.how"></summary>
+              <ol class="num-list">
+                <li data-i18n="credit.s1"></li>
+                <li data-i18n="credit.s2"></li>
+                <li data-i18n="credit.s3"></li>
+                <li data-i18n="credit.s4"></li>
+              </ol>
+            </details>
+          </div>
+        </div>
+        <div class="calc" id="calc"></div>
+      </div>
+
+      <!-- Ommabop variantlar + to'liq jadval (faqat muddatli to'lovda) -->
+      <div class="pay-popular" data-mode-only="installment">
+        <h3 class="pop-title" id="popTitle"></h3>
+        <div class="pop-grid" id="popGrid"></div>
+        <button type="button" class="pop-toggle" id="popToggle" aria-expanded="false" aria-controls="instCard" data-i18n="pop.all"></button>
+        <div class="inst-card" id="instCard" hidden>
+          <div class="inst-top">
+            <div>
+              <span class="inst-bank">JAC × KAPITALBANK</span>
+              <h3 data-i18n="inst.title"></h3>
+            </div>
+            <div class="inst-chips" id="instChips"></div>
+          </div>
+          <div class="inst-head" id="instHead"></div>
+          <div class="inst-legend" data-i18n-html="inst.legend"></div>
+          <div class="inst-table-wrap"><table class="inst-table" id="instTable"></table></div>
+          <div class="inst-summary" id="instSummary"></div>
+          <p class="note" data-i18n="inst.note"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Naqd -->
+    <div class="pay-panel single" data-panel="cash">
+      <div class="pay-info">
+        <h3 data-i18n="cash.h"></h3>
+        <p data-i18n="cash.p"></p>
+        <ul class="check-list">
+          <li data-i18n="cash.a1"></li>
+          <li data-i18n="cash.a2"></li>
+          <li data-i18n="cash.a3"></li>
+        </ul>
+        <details class="pay-acc">
+          <summary data-i18n="h.how"></summary>
+          <ol class="num-list">
+            <li data-i18n="cash.s1"></li>
+            <li data-i18n="cash.s2"></li>
+            <li data-i18n="cash.s3"></li>
+            <li data-i18n="cash.s4"></li>
+          </ol>
+        </details>
+        <a href="#booking" class="btn btn-primary pay-cta" data-booking="order" data-pay="Naqd / O'tkazma" data-i18n="btn.order"></a>
+      </div>
+    </div>
+
+    <!-- Lizing -->
+    <div class="pay-panel single" data-panel="leasing">
+      <div class="pay-info">
+        <h3 data-i18n="lease.h"></h3>
+        <p data-i18n="lease.p"></p>
+        <ul class="check-list">
+          <li data-i18n="lease.a1"></li>
+          <li data-i18n="lease.a2"></li>
+          <li data-i18n="lease.a3"></li>
+        </ul>
+        <details class="pay-acc">
+          <summary data-i18n="h.docs"></summary>
+          <ul class="check-list">
+            <li data-i18n="lease.d1"></li>
+            <li data-i18n="lease.d2"></li>
+            <li data-i18n="lease.d3"></li>
+            <li data-i18n="lease.d4"></li>
+          </ul>
+        </details>
+        <a href="#booking" class="btn btn-primary pay-cta" data-booking="order" data-pay="Lizing" data-i18n="btn.consult"></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= ARIZA ======================= -->
+<section id="booking">
+  <div class="container">
+    <div class="booking-text reveal">
+      <span class="eyebrow" data-i18n="book.eyebrow"></span>
+      <h2 data-i18n="book.title"></h2>
+      <p data-i18n="book.text"></p>
+      <div class="contact-pills">
+        <a class="pill" href="tel:+998742007070">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div>
+          <div><small data-i18n="book.call"></small><b>+998 74 200 70 70</b></div>
+        </a>
+        <a class="pill" href="https://t.me/jamaabdujalolovv" target="_blank" rel="noopener">
+          <div class="ico" style="background:#29A9EB"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.8 15.3l-.4 5.3c.6 0 .8-.2 1.1-.5l2.6-2.5 5.4 4c1 .5 1.7.3 2-.9l3.6-17c.3-1.5-.6-2.1-1.6-1.7L1.4 9.9c-1.4.6-1.4 1.4-.2 1.7l5.4 1.7L19 5.5c.6-.4 1.1-.2.7.2z"/></svg></div>
+          <div><small data-i18n="book.tg"></small><b>@jamaabdujalolovv</b></div>
+        </a>
+      </div>
+    </div>
+
+    <form class="form-card reveal" id="bookingForm" novalidate>
+      <div class="form-tabs" id="formTabs">
+        <button type="button" class="active" data-type="test" data-i18n="nav.test"></button>
+        <button type="button" data-type="order" data-i18n="form.order"></button>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="fName" data-i18n="form.name"></label>
+          <input class="input" id="fName" name="name" data-i18n-ph="form.name.ph" required>
+        </div>
+        <div class="field">
+          <label for="fPhone" data-i18n="form.phone"></label>
+          <input class="input" id="fPhone" name="phone" type="tel" placeholder="+998 __ ___ __ __" required>
+        </div>
+        <div class="field full">
+          <label for="fModel" data-i18n="form.model"></label>
+          <select class="input" id="fModel" name="model" required></select>
+        </div>
+        <div class="field" data-only="test">
+          <label for="fDate" data-i18n="form.date"></label>
+          <input class="input" id="fDate" name="date" type="date">
+        </div>
+        <div class="field" data-only="test">
+          <label for="fTime" data-i18n="form.time"></label>
+          <select class="input" id="fTime" name="time">
+            <option>09:00 – 12:00</option>
+            <option>12:00 – 15:00</option>
+            <option>15:00 – 18:00</option>
+          </select>
+        </div>
+        <div class="field full hidden" data-only="order">
+          <label for="fPay" data-i18n="form.pay"></label>
+          <!-- value — Telegram xabari uchun o'zbekcha qoladi -->
+          <select class="input" id="fPay" name="pay">
+            <option value="Naqd / O'tkazma" data-i18n="pay.cash"></option>
+            <option value="Avtokredit" data-i18n="pay.credit"></option>
+            <option value="Muddatli to'lov" data-i18n="pay.inst"></option>
+            <option value="Lizing" data-i18n="pay.leasing"></option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="fNote" data-i18n="form.note"></label>
+          <textarea class="input" id="fNote" name="note" rows="3" data-i18n-ph="form.note.ph"></textarea>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block" id="submitBtn"></button>
+      <p class="note" data-i18n="form.hint"></p>
+    </form>
+  </div>
+</section>
+
+<footer class="footer" id="contacts"></footer>
+
+<!-- ======================= MODAL ======================= -->
+<div class="modal" id="carModal" aria-hidden="true">
+  <div class="modal-box" role="dialog" aria-modal="true">
+    <button class="modal-close" id="modalClose" data-i18n-aria="aria.close">×</button>
+    <div class="modal-visual" id="modalVisual"></div>
+    <div class="modal-content" id="modalContent"></div>
+  </div>
+</div>
+
+<script src="assets/i18n.js"></script>
+<script src="data/models.js"></script>
+<script src="data/news.js"></script>
+<script src="assets/common.js"></script>
+<script>
+/* Bosh sahifa kodi. Umumiy funksiyalar: assets/common.js */
+
+/* =========================================================
+   MUDDATLI TO'LOV (Kapitalbank hamkorligida)
+   ---------------------------------------------------------
+   Muddatli to'lov narxi har bir avtomobilda "installmentPrice"
+   maydonida (naqd narxdan farq qilishi mumkin).
+   rates: boshlang'ich to'lov % => har bir muddat uchun yillik
+   ustama foizi (months tartibida). Oylik to'lov annuitet
+   usulida hisoblanadi — bank jadvallaridagi summalar bilan mos.
+   ========================================================= */
+const INSTALLMENT = {
+  bank: "Kapitalbank",
+  months: [12, 18, 24, 36, 48, 60],
+  rates: {
+    25: [0, 1.78, 6.33, 11.00, 13.36, 14.78],
+    30: [0, 0.26, 5.15, 10.17, 12.71, 14.24],
+    35: [0, 0,    3.78,  9.21, 11.96, 13.61],
+    40: [0, 0,    2.17,  8.08, 11.08, 12.88],
+    50: [0, 0,    0,     3.73,  7.38,  9.57],
+    60: [0, 0,    0,     0,     3.77,  6.58],
+    70: [0, 0,    0,     0,     0,     1.28]
+  }
+};
+
+/* =========================================================
+   BOSH SAHIFA SLAYDERI
+   ---------------------------------------------------------
+   Tartibni, sarlavha va matnlarni shu yerda o'zgartiring.
+   glow — fon nuri rangi, gx — nurning gorizontal joylashuvi.
+   ========================================================= */
+const HERO_INTERVAL = 4000; // ms — har bir slayd necha soniya turadi
+const HERO_SLIDES = [
+  { id: "js8",
+    title: { uz: "Zamonaviylik har bir detalda", ru: "Современность в каждой детали", en: "Modern in every detail", zh: "每个细节都彰显现代感" },
+    text: {
+      uz: "Keng salon, aqlli texnologiyalar va ishonchli xavfsizlik. Oilangiz uchun yangi darajadagi krossover.",
+      ru: "Просторный салон, умные технологии и надёжная безопасность. Кроссовер нового уровня для вашей семьи.",
+      en: "A spacious cabin, smart technology and reliable safety. A next-level crossover for your family.",
+      zh: "宽敞的车厢、智能科技与可靠的安全性。为您的家庭带来全新水准的跨界SUV。" },
+    glow: "rgba(0,180,220,.40)", gx: "70%" },
+  { id: "m3",
+    title: { uz: "Butun oila uchun joy yetarli", ru: "Места хватит всей семье", en: "Room for the whole family", zh: "全家出行空间充足" },
+    text: {
+      uz: "9 o'rindiqli keng miniven — sayohat, ish va kundalik yurish uchun qulay va tejamkor tanlov.",
+      ru: "Просторный 9-местный минивэн — удобный и экономичный выбор для поездок, работы и каждого дня.",
+      en: "A spacious 9-seat minivan — a comfortable, economical choice for trips, work and everyday driving.",
+      zh: "宽敞的9座MPV——旅行、工作和日常出行的舒适经济之选。" },
+    glow: "rgba(255,170,90,.28)", gx: "68%" },
+  { id: "m3van",
+    title: { uz: "Biznesingizning ishonchli yordamchisi", ru: "Надёжный помощник вашего бизнеса", en: "A reliable partner for your business", zh: "您生意的可靠帮手" },
+    text: {
+      uz: "Ixcham, manevrli va sig'imli furgon — shahar ichida yuk tashish uchun ideal.",
+      ru: "Компактный, манёвренный и вместительный фургон — идеален для грузоперевозок по городу.",
+      en: "A compact, agile and roomy van — ideal for deliveries around the city.",
+      zh: "小巧灵活、容量充足的厢式车——城市内运货的理想选择。" },
+    glow: "rgba(0,180,220,.34)", gx: "74%" },
+  { id: "m4",
+    title: { uz: "Qulaylik va zamonaviy dizayn", ru: "Комфорт и современный дизайн", en: "Comfort and modern design", zh: "舒适与时尚设计" },
+    text: {
+      uz: "Keng salon, yumshoq yurish va zamonaviy ko'rinish — oila hamda yo'lovchi tashish uchun.",
+      ru: "Просторный салон, мягкий ход и современный облик — для семьи и пассажирских перевозок.",
+      en: "A spacious cabin, a smooth ride and a modern look — for families and passenger transport.",
+      zh: "宽敞车厢、平顺驾乘与时尚外观——适合家庭和载客运营。" },
+    glow: "rgba(120,160,255,.30)", gx: "70%" },
+  { id: "rf8",
+    title: { uz: "Biznes klass darajasidagi miniven", ru: "Минивэн бизнес-класса", en: "A business-class minivan", zh: "商务级MPV" },
+    text: {
+      uz: "Premium qulaylik, hashamatli salon va 7 o'rindiq — eng muhim safarlaringiz uchun.",
+      ru: "Премиальный комфорт, роскошный салон и 7 мест — для самых важных поездок.",
+      en: "Premium comfort, a luxurious cabin and 7 seats — for your most important journeys.",
+      zh: "高级舒适、豪华内饰和7个座位——为您最重要的行程而生。" },
+    glow: "rgba(200,210,230,.26)", gx: "66%" },
+  { id: "sunray",
+    title: { uz: "Yo'lovchi tashishda ishonch", ru: "Надёжность в пассажирских перевозках", en: "Reliability in passenger transport", zh: "可靠的载客之选" },
+    text: {
+      uz: "Baland shift va ko'p o'rindiq — yo'nalishli taksi, turizm va korporativ tashish uchun.",
+      ru: "Высокая крыша и много мест — для маршрутного такси, туризма и корпоративных перевозок.",
+      en: "A high roof and plenty of seats — for shuttle routes, tourism and corporate transport.",
+      zh: "高车顶、座位多——适用于线路客运、旅游和企业班车。" },
+    glow: "rgba(0,180,220,.36)", gx: "72%" },
+  { id: "sunrayvan",
+    title: { uz: "Katta hajm — katta imkoniyat", ru: "Большой объём — большие возможности", en: "Big volume, big opportunities", zh: "大空间，大机遇" },
+    text: {
+      uz: "Logistika va savdo uchun keng yuk bo'limiga ega, ishonchli tijorat furgoni.",
+      ru: "Надёжный коммерческий фургон с просторным грузовым отсеком для логистики и торговли.",
+      en: "A reliable commercial van with a spacious cargo area for logistics and trade.",
+      zh: "可靠的商用厢式车，宽敞货舱适合物流与贸易。" },
+    glow: "rgba(255,170,90,.26)", gx: "70%" },
+  { id: "t8",
+    title: { uz: "Ish va sarguzasht uchun pikap", ru: "Пикап для работы и приключений", en: "A pickup for work and adventure", zh: "工作与探险兼顾的皮卡" },
+    text: {
+      uz: "Mustahkam rama, kuchli dvigatel va yuk platformasi — har qanday yo'lga tayyor.",
+      ru: "Прочная рама, мощный двигатель и грузовая платформа — готов к любой дороге.",
+      en: "A sturdy frame, a powerful engine and a cargo bed — ready for any road.",
+      zh: "坚固车架、强劲发动机和货箱——从容应对各种路况。" },
+    glow: "rgba(0,180,220,.38)", gx: "68%" },
+  { id: "t9",
+    title: { uz: "Kuch va premium uyg'unligi", ru: "Сила и премиум в гармонии", en: "Power meets premium", zh: "力量与高端的融合" },
+    text: {
+      uz: "Zamonaviy dizayn, boy jihozlanish va yuqori quvvat — talabchan haydovchilar uchun.",
+      ru: "Современный дизайн, богатое оснащение и высокая мощность — для требовательных водителей.",
+      en: "Modern design, rich equipment and high power — for demanding drivers.",
+      zh: "时尚设计、丰富配置和强劲动力——为高要求的驾驶者打造。" },
+    glow: "rgba(230,60,70,.26)", gx: "72%" }
+];
+
+/* =========================================================
+   AFZALLIKLAR ("Nega aynan biz")
+   ---------------------------------------------------------
+   icon — FEATURE_ICONS dagi nomlardan biri.
+   Faqat tasdiqlangan ma'lumotni yozing.
+   ========================================================= */
+const FEATURES = [
+  { icon: "badge",
+    title: { uz: "Rasmiy diler", ru: "Официальный дилер", en: "Official dealer", zh: "官方经销商" },
+    text: { uz: "Biz JAC MOTORS kompaniyasining rasmiy dilerimiz.", ru: "Мы — официальный дилер компании JAC MOTORS.",
+            en: "We are an official dealer of JAC MOTORS.", zh: "我们是 JAC MOTORS 官方经销商。" } },
+  { icon: "shield",
+    title: { uz: "3 yil yoki 100 000 km kafolat", ru: "Гарантия 3 года или 100 000 км", en: "3-year or 100,000 km warranty", zh: "3年或10万公里质保" },
+    text: { uz: "Avtomobillarga 3 yilgacha yoki 100 000 km gacha rasmiy kafolat beriladi.",
+            ru: "На автомобили предоставляется официальная гарантия до 3 лет или до 100 000 км.",
+            en: "Cars come with an official warranty of up to 3 years or up to 100,000 km.",
+            zh: "车辆享有最长3年或10万公里的官方质保。" } },
+  { icon: "wrench",
+    title: { uz: "Servis markazi", ru: "Сервисный центр", en: "Service center", zh: "服务中心" },
+    text: { uz: "JAC MOTORS servis markazida texnik xizmat ko'rsatiladi.", ru: "В сервисном центре JAC MOTORS проводится техническое обслуживание.",
+            en: "Maintenance is carried out at the JAC MOTORS service center.", zh: "JAC MOTORS 服务中心提供车辆保养服务。" } },
+  { icon: "truck",
+    title: { uz: "Yetkazib berish", ru: "Доставка", en: "Delivery", zh: "送车服务" },
+    text: { uz: "Avtomobilingizni O'zbekiston bo'ylab yetkazib beramiz.", ru: "Доставим ваш автомобиль по всему Узбекистану.",
+            en: "We deliver your car anywhere in Uzbekistan.", zh: "我们可将您的车辆送至乌兹别克斯坦全境。" } },
+  { icon: "clock",
+    title: { uz: "Bepul test drayv", ru: "Бесплатный тест-драйв", en: "Free test drive", zh: "免费试驾" },
+    text: { uz: "Sizga qulay vaqtda istalgan modelni sinab ko'ring.", ru: "Испытайте любую модель в удобное для вас время.",
+            en: "Try any model at a time that suits you.", zh: "在您方便的时间试驾任意车型。" } },
+  { icon: "card",
+    title: { uz: "Qulay to'lov", ru: "Удобная оплата", en: "Flexible payment", zh: "灵活付款" },
+    text: { uz: "Naqd, avtokredit, muddatli to'lov va yuridik shaxslar uchun lizing.", ru: "Наличные, автокредит, рассрочка и лизинг для юридических лиц.",
+            en: "Cash, car loans, installments and leasing for legal entities.", zh: "现金、汽车贷款、分期付款及企业融资租赁。" } }
+];
+const FEATURE_ICONS = {
+  badge:  '<circle cx="12" cy="8" r="6"/><path d="M8.2 13.3 7 22l5-3 5 3-1.2-8.7"/>',
+  shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>',
+  wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>',
+  truck:  '<path d="M1 4h14v12H1z"/><path d="M15 9h4l3 3v4h-7z"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="18.5" cy="18.5" r="2"/>',
+  clock:  '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+  card:   '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>'
+};
+
+/* Yangiliklar ro'yxati — data/news.js (bosh sahifada birinchi NEWS_LIMIT tasi) */
+const NEWS_LIMIT = 3;
+
+/* =========================================================
+   MODELLAR RO'YXATI
+   ========================================================= */
+const ICONS = {
+  seat: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>`,
+  fuel: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18M3 10h12M15 8h2a2 2 0 0 1 2 2v6a2 2 0 0 0 4 0V8l-3-3"/></svg>`,
+  body: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17H3v-5l2-5h14l2 5v5h-2M7 17h10"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>`
+};
+function renderCars(filter = "all") {
+  const list = CARS.filter(c => filter === "all" || c.category === filter);
+  $("#cars").innerHTML = list.map(car => `
+    <article class="car-card reveal visible" data-id="${car.id}">
+      <div class="car-visual" data-open="${car.id}">
+        <span class="car-tag">${t("body." + car.label)}</span>
+        ${carVisual(car, "c" + car.id)}
+      </div>
+      <div class="car-body">
+        <h3>${car.name}</h3>
+        <div class="tagline">${L(car.tagline)}</div>
+        <div class="car-specs">
+          <span>${ICONS.body}${specVal("body", car.specs.body)}</span>
+          ${car.specs.seats && car.specs.seats !== "—" ? `<span>${ICONS.seat}${car.specs.seats} ${t("unit.seats")}</span>` : ""}
+          ${car.specs.fuel && car.specs.fuel !== "—" ? `<span>${ICONS.fuel}${specVal("fuel", car.specs.fuel)}</span>` : ""}
+        </div>
+        <div class="car-price">${priceHTML(car)}</div>
+        <div class="car-actions">
+          ${car.page
+            ? `<a class="btn btn-outline btn-sm" href="${modelUrl(car)}">${t("btn.more")}</a>`
+            : `<button class="btn btn-outline btn-sm" data-open="${car.id}">${t("btn.more")}</button>`}
+        </div>
+      </div>
+    </article>`).join("");
+}
+
+/* =========================================================
+   MODAL — avtomobil bilan to'liq tanishish
+   ========================================================= */
+function openCar(id) {
+  const car = CARS.find(c => c.id === id);
+  if (!car) return;
+  // Alohida sahifasi bor model — shu oynada sahifaga o'tamiz
+  if (car.page) { location.href = modelUrl(car); return; }
+  $("#modalVisual").innerHTML = `<span class="car-tag">${t("body." + car.label)}</span>${carVisual(car, "m" + car.id)}`;
+  $("#modalContent").innerHTML = `
+    <h3>${car.name}</h3>
+    <div class="tagline">${L(car.tagline)}</div>
+    <p>${L(car.desc)}</p>
+    <table class="spec-table">${Object.entries(car.specs).map(([k, v]) => `<tr><td>${t("spec." + k)}</td><td>${specVal(k, v)}</td></tr>`).join("")}</table>
+    <ul class="modal-features">${car.features.map(f => `<li>${t("tag." + f)}</li>`).join("")}</ul>
+    <div class="car-price">${priceHTML(car)}</div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" data-booking="test" data-model="${car.name}">${t("nav.test")}</button>
+      <button class="btn btn-outline" data-booking="order" data-model="${car.name}">${t("btn.order")}</button>
+      <button class="btn btn-outline" data-inst="${car.id}">${t("inst.title")}</button>
+    </div>`;
+  $("#carModal").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closeModal() {
+  $("#carModal").classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+/* =========================================================
+   TO'LOV KALKULYATORI — muddatli to'lov va avtokredit uchun bitta
+   ---------------------------------------------------------
+   Muddatli to'lov: narx — installmentPrice, ustama — INSTALLMENT.rates
+   (jadval bilan bir xil hisob: instMonthly).
+   Avtokredit: narx — price (naqd), foiz — CONFIG.creditRate
+   (mijozga maydon sifatida ko'rsatilmaydi).
+   CALC_DOWNS — boshlang'ich to'lov tugmalari, POPULAR_VARIANTS —
+   "Ommabop variantlar" kartalari (faqat muddatli to'lov).
+   Model — inst.car (to'liq jadval bilan umumiy).
+   ========================================================= */
+const CALC_DOWNS = [25, 30, 35, 40];
+const POPULAR_VARIANTS = [{ down: 30, months: 12 }, { down: 35, months: 18 }, { down: 50, months: 24 }];
+const fin = { mode: "installment", down: 30, months: 12 };
+const PAY_PANEL = { cash: "cash", installment: "finance", credit: "finance", leasing: "leasing" };
+
+/* Avtokredit — oylik to'lov (annuitet; avvalgi kalkulyator formulasi) */
+function creditMonthly(price, down, months, rate) {
+  const loan = price - price * down / 100;
+  const r = rate / 100 / 12;
+  return loan <= 0 ? 0 : r === 0 ? loan / months : loan * r / (1 - Math.pow(1 + r, -months));
+}
+function finCalc(car, mode, down, months) {
+  const isInst = mode === "installment";
+  const P = isInst ? car.installmentPrice : car.price;
+  if (!P) return null;
+  const rate = isInst ? INSTALLMENT.rates[down][INSTALLMENT.months.indexOf(months)] : CONFIG.creditRate;
+  const downSum = P * down / 100;
+  const monthly = isInst ? instMonthly(P, down, months, rate) : creditMonthly(P, down, months, rate);
+  return { rate, downSum, monthly, total: downSum + monthly * months };
+}
+const finCars = () => CARS.filter(c => c.price || c.installmentPrice);
+const finCar = () => { const cars = finCars(); return cars.find(c => c.id === inst.car) || cars[0]; };
+const rateTxt = r => (Number.isInteger(r) ? r : r.toFixed(2)) + "%";
+
+function renderCalc() {
+  const car = finCar();
+  inst.car = car.id;
+  const isInst = fin.mode === "installment";
+  const r = finCalc(car, fin.mode, fin.down, fin.months);
+  const mo = t("unit.months");
+  const priceBox = (key, val, used) => `<div class="${used ? "used" : ""}"><small>${t(key)}</small><b>${val ? fmt(val) : "—"}</b></div>`;
+  // Formaga qo'shiladigan variant (ko'rinadigan va menejer uchun o'zbekcha nusxa)
+  const tpl = isInst ? "inst.noteTpl" : "credit.noteTpl";
+  const note = r ? t(tpl, { d: fin.down, sum: fmt(r.downSum), m: fin.months, monthly: fmt(r.monthly) }) : "";
+  const noteUz = r ? t(tpl, { d: fin.down, sum: num(r.downSum) + " so'm", m: fin.months, monthly: num(r.monthly) + " so'm" }, "uz") : "";
+  $("#calc").innerHTML = `
+    <div class="calc-mode">
+      <button type="button" class="${isInst ? "active" : ""}" data-mode="installment">${t("pay.inst")}</button>
+      <button type="button" class="${isInst ? "" : "active"}" data-mode="credit">${t("pay.credit")}</button>
+    </div>
+    <div class="field">
+      <label for="calcModel">1. ${t("calc.model")}</label>
+      <select class="input" id="calcModel">${finCars().map(c => `<option value="${c.id}" ${c.id === car.id ? "selected" : ""}>${c.name}</option>`).join("")}</select>
+    </div>
+    <div class="calc-prices">
+      ${priceBox("calc.cashPrice", car.price, !isInst)}
+      ${priceBox("inst.price", car.installmentPrice, isInst)}
+    </div>
+    <div class="field">
+      <label>2. ${t("calc.down")}</label>
+      <div class="opt-row">${CALC_DOWNS.map(d => `<button type="button" class="opt ${d === fin.down ? "active" : ""}" data-down="${d}">${d}%</button>`).join("")}</div>
+    </div>
+    <div class="field">
+      <label>3. ${t("calc.months")}</label>
+      <div class="opt-row months">${INSTALLMENT.months.map(m => `<button type="button" class="opt ${m === fin.months ? "active" : ""}" data-months="${m}">${m} ${mo}</button>`).join("")}</div>
+    </div>
+    <div class="calc-result">
+      <div class="calc-monthly"><small>${t("calc.monthly")}</small>${r && isInst && r.rate === 0 ? `<span class="zero-badge">${t("calc.zero")}</span>` : ""}</div>
+      <b class="calc-big">${r ? fmt(r.monthly) : "—"}</b>
+      ${r ? `<div class="calc-sub">${t("inst.sumDown", { d: fin.down })}: <b>${fmt(r.downSum)}</b></div>
+      <div class="calc-sub">${t("calc.total")}: <b>${fmt(r.total)}</b></div>
+      ${r.rate ? `<div class="calc-sub">${t(isInst ? "calc.markupY" : "calc.creditRate")}: <b>${rateTxt(r.rate)}</b></div>` : ""}` : ""}
+    </div>
+    <button type="button" class="btn btn-primary btn-block" data-booking="order" data-model="${car.name}"
+      data-pay="${isInst ? "Muddatli to'lov" : "Avtokredit"}" data-note="${note}" data-note-uz="${noteUz}">${t("btn.manager")}</button>
+    <p class="note">${t("calc.note")}</p>`;
+}
+
+function renderPopular() {
+  const car = finCar();
+  $("#popTitle").textContent = t("pop.title", { name: car.name });
+  $("#popGrid").innerHTML = !car.installmentPrice ? "" : POPULAR_VARIANTS.map(v => {
+    const r = finCalc(car, "installment", v.down, v.months);
+    const active = fin.mode === "installment" && fin.down === v.down && fin.months === v.months;
+    return `<button type="button" class="pop-card ${active ? "active" : ""}" data-pop-d="${v.down}" data-pop-m="${v.months}">
+      <span class="pop-head">${v.down}% · ${v.months} ${t("unit.months")}</span>
+      ${r.rate === 0 ? `<span class="zero-badge">${t("calc.zero")}</span>` : `<span class="pop-rate">${t("inst.markup")}: ${rateTxt(r.rate)}</span>`}
+      <b>${t("pop.perMonth", { sum: fmt(r.monthly) })}</b>
+      <small>${t("calc.down")}: ${fmt(r.downSum)}</small>
+    </button>`;
+  }).join("");
+}
+function renderFinance() { renderCalc(); renderPopular(); renderInst(); }
+
+/* Kartani bosganda to'lov turini tanlash */
+function setPayMode(pay) {
+  $$(".pay-card").forEach(c => {
+    c.classList.toggle("active", c.dataset.pay === pay);
+    c.setAttribute("aria-pressed", c.dataset.pay === pay);
+  });
+  $$(".pay-panel").forEach(p => p.classList.toggle("active", p.dataset.panel === PAY_PANEL[pay]));
+  if (PAY_PANEL[pay] === "finance") {
+    fin.mode = pay;
+    $$("[data-mode-only]").forEach(el => { el.hidden = el.dataset.modeOnly !== pay; });
+    renderCalc();
+    renderPopular();
+  }
+}
+
+/* =========================================================
+   HERO SLAYDER
+   ========================================================= */
+function initHero() {
+  const hero = $("#home");
+  const slides = HERO_SLIDES.map(s => ({ ...s, car: CARS.find(c => c.id === s.id) })).filter(s => s.car);
+  const pad = n => String(n).padStart(2, "0");
+  hero.style.setProperty("--dur", HERO_INTERVAL + "ms");
+
+  $("#heroSlides").innerHTML = slides.map((s, i) => `
+    <div class="hslide" role="group" aria-roledescription="slide" aria-label="${i + 1} / ${slides.length}: ${s.car.name}"
+         style="--glow:${s.glow};--gx:${s.gx}">
+      <div class="hslide-bg"></div>
+      <div class="container hslide-inner">
+        <div class="hslide-text">
+          <div class="hero-badge"><i></i> JAC MOTORS · ANDIJON</div>
+          <span class="hslide-model">${s.car.name}</span>
+          <h2>${L(s.title)}</h2>
+          <p class="lead">${L(s.text)}</p>
+          <div>
+            ${s.car.price ? `<div class="hslide-price">${t("hero.cash")} <b>${fmt(s.car.price)}</b>${s.car.installmentPrice ? `<em>${t("hero.inst")}</em>` : ""}</div>` : ""}
+            <div class="hero-actions">
+              <a href="#booking" class="btn btn-primary" data-booking="test" data-model="${s.car.name}">${t("hero.book")}</a>
+              ${s.car.page
+                ? `<a href="${modelUrl(s.car)}" class="btn btn-ghost">${t("btn.more")}</a>`
+                : `<a href="#models" class="btn btn-ghost" data-open="${s.car.id}">${t("btn.more")}</a>`}
+            </div>
+          </div>
+        </div>
+        <div class="hslide-car">
+          <span class="hslide-watermark" aria-hidden="true">${s.car.name.replace("JAC ", "")}</span>
+          <img src="${asset(s.car.image)}" alt="${s.car.name}" decoding="async" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}>
+        </div>
+      </div>
+    </div>`).join("");
+
+  $("#heroDots").innerHTML = slides.map((s, i) =>
+    `<button class="hero-dot" data-i="${i}" aria-label="${s.car.name}"><i></i></button>`).join("");
+
+  const slideEls = $$(".hslide", hero), dotEls = $$(".hero-dot", hero);
+  let cur = -1;
+  function go(i) {
+    i = (i + slides.length) % slides.length;
+    if (i === cur) return;
+    slideEls.forEach((el, k) => { el.classList.toggle("active", k === i); el.setAttribute("aria-hidden", k !== i); });
+    dotEls.forEach(d => d.classList.remove("active"));
+    void dotEls[i].offsetWidth;            // progress animatsiyasini qaytadan boshlash
+    dotEls[i].classList.add("active");
+    $("#heroCount").textContent = `${pad(i + 1)} / ${pad(slides.length)}`;
+    cur = i;
+  }
+  // Keyingi slaydga o'tish — aktiv nuqtadagi progress tugaganda (pauza bo'lsa to'xtaydi)
+  $("#heroDots").addEventListener("animationend", () => go(cur + 1));
+  $("#heroDots").addEventListener("click", e => { const d = e.target.closest(".hero-dot"); if (d) go(+d.dataset.i); });
+  $("#heroPrev").addEventListener("click", () => go(cur - 1));
+  $("#heroNext").addEventListener("click", () => go(cur + 1));
+
+  // Matn yoki tugmalar ustida turganda pauza
+  hero.addEventListener("mouseover", e => hero.classList.toggle("paused", !!e.target.closest(".hslide-text, .hero-controls")));
+  hero.addEventListener("mouseleave", () => hero.classList.remove("paused"));
+
+  // Telefonda surish (swipe)
+  let sx = null;
+  hero.addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, { passive: true });
+  hero.addEventListener("touchend", e => {
+    if (sx === null) return;
+    const dx = e.changedTouches[0].clientX - sx; sx = null;
+    if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1));
+  });
+
+  go(0);
+}
+
+/* =========================================================
+   MUDDATLI TO'LOV JADVALI
+   ========================================================= */
+/* Muddatli to'lov — oylik summa (annuitet) */
+function instMonthly(price, down, months, rate) {
+  const loan = price * (1 - down / 100);
+  const r = rate / 100 / 12;
+  return Math.round(r === 0 ? loan / months : loan * r / (1 - Math.pow(1 + r, -months)));
+}
+const inst = { car: "js8", down: 30, months: 12 };
+function renderInst() {
+  const cars = CARS.filter(c => c.installmentPrice);
+  let car = cars.find(c => c.id === inst.car) || cars[0];
+  inst.car = car.id;
+  const P = car.installmentPrice;
+  const M = INSTALLMENT.months;
+  const mo = t("unit.months");
+  $("#instChips").innerHTML = cars.map(c =>
+    `<button type="button" class="chip ${c.id === car.id ? "active" : ""}" data-inst-car="${c.id}">${c.name.replace("JAC ", "")}</button>`).join("");
+  $("#instHead").innerHTML = `
+    <div><small>${t("calc.model")}</small><b>${car.name}</b></div>
+    <div><small>${t("inst.price")}</small><div class="inst-price">${fmt(P)}</div>
+      ${car.price && car.price !== P ? `<div class="inst-cash">${t("inst.cash")} ${fmt(car.price)}</div>` : ""}</div>`;
+  $("#instTable").innerHTML = `
+    <thead><tr><th>${t("calc.down")}</th>${M.map(m => `<th>${m} ${mo}</th>`).join("")}</tr></thead>
+    <tbody>${Object.entries(INSTALLMENT.rates).map(([d, rates]) => `
+      <tr><th><small>${d}%</small><b>${num(P * d / 100)}</b></th>
+      ${M.map((m, i) => {
+        const sel = +d === inst.down && m === inst.months;
+        return `<td class="${rates[i] === 0 ? "zero" : ""} ${sel ? "sel" : ""}" data-d="${d}" data-m="${m}">
+          <small>${rates[i].toFixed(2)}%</small><b>${num(instMonthly(P, +d, m, rates[i]))}</b></td>`;
+      }).join("")}</tr>`).join("")}
+    </tbody>`;
+  const rate = INSTALLMENT.rates[inst.down][M.indexOf(inst.months)];
+  const downSum = P * inst.down / 100;
+  const monthly = instMonthly(P, inst.down, inst.months, rate);
+  const total = downSum + monthly * inst.months;
+  const note = t("inst.noteTpl", { d: inst.down, sum: fmt(downSum), m: inst.months, monthly: fmt(monthly) });
+  // Menejer uchun o'zbekcha nusxa (Telegram xabariga qo'shiladi)
+  const noteUz = t("inst.noteTpl", { d: inst.down, sum: num(downSum) + " so'm", m: inst.months, monthly: num(monthly) + " so'm" }, "uz");
+  $("#instSummary").innerHTML = `
+    <div><small>${t("inst.sumDown", { d: inst.down })}</small><b>${fmt(downSum)}</b></div>
+    <div class="big"><small>${t("inst.sumMonthly", { m: inst.months })}</small><b>${fmt(monthly)}</b></div>
+    <div><small>${t("inst.markup")}</small><b>${rate.toFixed(2)}%</b></div>
+    <div><small>${t("calc.total")}</small><b>${fmt(total)}</b></div>
+    <button type="button" class="btn btn-primary" data-booking="order" data-model="${car.name}" data-pay="Muddatli to'lov"
+      data-note="${note}" data-note-uz="${noteUz}">${t("inst.apply")}</button>`;
+}
+
+/* =========================================================
+   ARIZA FORMASI (yuborish — assets/common.js: sendLead)
+   ========================================================= */
+let formType = "test";
+let instVariantUz = ""; // jadvaldan tanlangan variant (o'zbekcha)
+const SUBMIT_KEYS = { test: "hero.book", order: "btn.order" };
+function setFormType(type, model) {
+  formType = type;
+  $$("#formTabs button").forEach(b => b.classList.toggle("active", b.dataset.type === type));
+  $$("[data-only]").forEach(el => el.classList.toggle("hidden", el.dataset.only !== type));
+  $("#submitBtn").textContent = t(SUBMIT_KEYS[type]);
+  if (model) $("#fModel").value = model;
+}
+/* =========================================================
+   AFZALLIKLAR
+   ========================================================= */
+function renderFeatures() {
+  $("#features").innerHTML = FEATURES.map(f => `
+    <div class="feature reveal">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${FEATURE_ICONS[f.icon] || ""}</svg></div>
+      <h3>${L(f.title)}</h3>
+      <p>${L(f.text)}</p>
+    </div>`).join("");
+}
+
+/* =========================================================
+   YANGILIKLAR
+   ========================================================= */
+function renderNews() {
+  const items = NEWS.slice(0, NEWS_LIMIT);
+  if (!items.length) { $("#news").hidden = true; return; }
+  $("#newsGrid").innerHTML = items.map(newsCard).join("");
+}
+/* =========================================================
+   ISHGA TUSHIRISH (bosh sahifa)
+   ========================================================= */
+document.addEventListener("DOMContentLoaded", () => {
+  initCommon();
+  initHero();
+
+  renderCars();
+  renderFeatures();
+  renderNews();
+
+  // Formadagi model ro'yxati (value — Telegram uchun o'zbekcha)
+  $("#fModel").innerHTML = `<option value="">${t("form.selectModel")}</option>` + CARS.map(c => `<option>${c.name}</option>`).join("") + `<option value="Hali aniq emas">${t("form.notSure")}</option>`;
+  setFormType("test");
+
+  // Test drayv uchun minimal sana — bugun
+  const today = new Date().toISOString().split("T")[0];
+  $("#fDate").min = today;
+
+  // To'lov turlari: kartalar, kalkulyator, ommabop variantlar, to'liq jadval
+  setPayMode("installment");
+  renderInst();
+  $("#payment").addEventListener("click", e => {
+    const mode = e.target.closest(".pay-card, [data-mode]");
+    if (mode) { setPayMode(mode.dataset.pay || mode.dataset.mode); return; }
+
+    const toggle = e.target.closest("#popToggle");
+    if (toggle) {
+      const open = $("#instCard").hidden;
+      $("#instCard").hidden = !open;
+      toggle.setAttribute("aria-expanded", open);
+      toggle.textContent = t(open ? "pop.hide" : "pop.all");
+      return;
+    }
+    // To'liq jadval: model va katakni tanlash
+    const chip = e.target.closest("[data-inst-car]");
+    if (chip) { inst.car = chip.dataset.instCar; renderFinance(); return; }
+    const cell = e.target.closest("td[data-d]");
+    if (cell) { inst.down = +cell.dataset.d; inst.months = +cell.dataset.m; renderInst(); return; }
+
+    // Kalkulyator tugmalari va ommabop variantlar
+    const d = e.target.closest("[data-down]"), m = e.target.closest("[data-months]"), pop = e.target.closest("[data-pop-d]");
+    if (d) fin.down = +d.dataset.down;
+    else if (m) fin.months = +m.dataset.months;
+    else if (pop) { fin.down = +pop.dataset.popD; fin.months = +pop.dataset.popM; }
+    else return;
+    renderCalc();
+    renderPopular();
+    if (pop) $("#calc .calc-result").scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+  $("#payment").addEventListener("change", e => {
+    if (e.target.id === "calcModel") { inst.car = e.target.value; renderFinance(); }
+  });
+
+  // Filtrlar
+  $("#filters").addEventListener("click", e => {
+    const b = e.target.closest(".filter");
+    if (!b) return;
+    $$(".filter").forEach(x => x.classList.toggle("active", x === b));
+    renderCars(b.dataset.filter);
+  });
+
+  // Forma tablari
+  $("#formTabs").addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (b) setFormType(b.dataset.type);
+  });
+
+  // Umumiy click boshqaruvi
+  document.addEventListener("click", e => {
+    const open = e.target.closest("[data-open]");
+    if (open) { e.preventDefault(); openCar(open.dataset.open); return; }
+
+    const book = e.target.closest("[data-booking]");
+    if (book) {
+      e.preventDefault();
+      closeModal();
+      $("#nav").classList.remove("open");
+      setFormType(book.dataset.booking, book.dataset.model);
+      if (book.dataset.pay) $("#fPay").value = book.dataset.pay;
+      if (book.dataset.note) $("#fNote").value = book.dataset.note;
+      instVariantUz = book.dataset.noteUz || "";
+      $("#booking").scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => $("#fName").focus({ preventScroll: true }), 600);
+      return;
+    }
+
+    const instBtn = e.target.closest("[data-inst]");
+    if (instBtn) {
+      closeModal();
+      inst.car = instBtn.dataset.inst;
+      setPayMode("installment");
+      renderInst();
+      $("#payment").scrollIntoView({ behavior: "smooth" });
+    }
+  });
+
+  // Modal yopish
+  $("#modalClose").addEventListener("click", closeModal);
+  $("#carModal").addEventListener("click", e => { if (e.target.id === "carModal") closeModal(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+  bindPhoneMask($("#fPhone"));
+
+  // Formani yuborish
+  $("#bookingForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const f = e.target;
+    const data = Object.fromEntries(new FormData(f));
+    data.type = formType;
+    data.variantUz = instVariantUz;
+    const errors = [];
+    if (!data.name.trim()) errors.push(f.elements.name);
+    if (!phoneOk(data.phone)) errors.push(f.elements.phone);
+    if (!data.model) errors.push(f.elements.model);
+    $$(".input", f).forEach(i => i.style.borderColor = "");
+    if (errors.length) {
+      errors.forEach(i => i.style.borderColor = "#e5484d");
+      toast(t("toast.err"));
+      return;
+    }
+    await sendLead(data);
+    toast(t("toast.ok"));
+    f.reset();
+    instVariantUz = "";
+    setFormType(formType);
+  });
+
+  observeReveal();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Kunduzgi/tungi rejim: sahifa chizilishidan oldin qo'llanadi (oq "yaltirash" bo'lmasligi uchun) -->
+<script>try{var m=localStorage.getItem("theme");if(m!=="dark"&&m!=="light")m=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=m}catch(e){}</script>
+<!-- Sarlavha va tavsif tanlangan model va tilga qarab JS orqali o'rnatiladi
+     (assets/i18n.js: model.metaTitle / model.metaDesc) -->
+<title>JAC modellari — narxi va xususiyatlari | JAC MOTORS Andijon</title>
+<meta name="description" content="JAC modellari: narxi, texnik xususiyatlari va rasmlari. JAC MOTORS Andijon — rasmiy diler. Test drayvga yoziling: +998 74 200 70 70">
+<link rel="icon" href="../assets/logo-blue.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<!--
+  MODEL SAHIFASI — BITTA UMUMIY SHABLON
+  Manzil: models/model.html?m=<slug>  (masalan ?m=jac-m3)
+  Hamma ma'lumot data/models.js dan olinadi. Yangi model uchun bu faylga
+  tegmang — faqat data/models.js ga yozuv qo'shing.
+  Noma'lum slug bo'lsa "Model topilmadi" sahifasi chiqadi.
+-->
+<body data-page="model" data-base="../">
+
+<header class="header" id="header"></header>
+
+<main id="modelPage"></main>
+
+<footer class="footer" id="contacts"></footer>
+
+<script src="../assets/i18n.js"></script>
+<script src="../data/models.js"></script>
+<script src="../assets/common.js"></script>
+<script src="../assets/model-page.js"></script>
+</body>
+</html>

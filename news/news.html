@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Kunduzgi/tungi rejim: sahifa chizilishidan oldin qo'llanadi (oq "yaltirash" bo'lmasligi uchun) -->
+<script>try{var m=localStorage.getItem("theme");if(m!=="dark"&&m!=="light")m=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=m}catch(e){}</script>
+<!-- Sarlavha tanlangan yangilik va tilga qarab JS orqali o'rnatiladi -->
+<title>Yangiliklar | JAC MOTORS Andijon</title>
+<meta name="description" content="JAC MOTORS Andijon yangiliklari. Rasmiy diler: +998 74 200 70 70">
+<link rel="icon" href="../assets/logo-blue.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<!--
+  YANGILIK SAHIFASI — BITTA UMUMIY SHABLON
+  Manzil: news/news.html?n=<slug>  (masalan ?n=yangilik-1)
+  Hamma ma'lumot data/news.js dan olinadi. Yangi yangilik uchun bu faylga
+  tegmang — faqat data/news.js ga yozuv qo'shing.
+  Noma'lum slug bo'lsa "Yangilik topilmadi" sahifasi chiqadi.
+-->
+<body data-page="news" data-base="../">
+
+<header class="header" id="header"></header>
+
+<main id="newsPage"></main>
+
+<footer class="footer" id="contacts"></footer>
+
+<script src="../assets/i18n.js"></script>
+<script src="../data/models.js"></script>
+<script src="../data/news.js"></script>
+<script src="../assets/common.js"></script>
+<script src="../assets/news-page.js"></script>
+</body>
+</html>

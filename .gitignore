@@ -1,0 +1,14 @@
+# Claude va muharrirlarning shaxsiy sozlamalari
+.claude/settings.local.json
+.vscode/
+.idea/
+
+# Tizim fayllari
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Maxfiy fayllar (token, parol) — hech qachon yuklanmasin
+.env
+.env.*
+*.key
