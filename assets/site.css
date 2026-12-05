@@ -558,6 +558,47 @@ input[type=range]{width:100%;accent-color:var(--blue);height:6px;cursor:pointer}
   .hero-arrow{width:38px;height:38px}
   .hslide-price{font-size:12px}
   .hslide-text .btn{padding:12px 18px;font-size:14px}
+
+  /* --- Telefon: ixcham ko'rinish (sahifa juda cho'zilib ketmasligi uchun) --- */
+  /* Gorizontal suriladigan qatorlar: modellar, yangiliklar, ommabop variantlar, filtrlar */
+  .cars,.news-grid,.pop-grid,.filters{display:flex;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;margin-left:-20px;margin-right:-20px;padding:4px 20px 18px;gap:14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .cars::-webkit-scrollbar,.news-grid::-webkit-scrollbar,.pop-grid::-webkit-scrollbar,.filters::-webkit-scrollbar{display:none}
+  .cars>*,.news-grid>*,.pop-grid>*{flex:0 0 84%;scroll-snap-align:start}
+  .filters{justify-content:flex-start;margin-bottom:18px;padding-bottom:6px;gap:8px}
+  .filter{flex:0 0 auto;padding:8px 16px;font-size:13px}
+  .car-card:hover,a.news-card:hover{transform:none}
+  .car-visual{padding:22px 14px 4px}
+  .car-body{padding:14px 18px 18px}
+  .car-body h3{font-size:20px}
+  .car-body .tagline{margin:2px 0 10px}
+  .car-specs{padding:10px 0;gap:12px}
+  .car-price{margin:12px 0 14px}
+  .car-price b{font-size:20px}
+  .news-head{margin-bottom:20px}
+  .news-body{padding:14px 16px 18px}
+  .news-body p{-webkit-line-clamp:2}
+  /* Afzalliklar: 2 ustun, qisqa tavsif */
+  .features{grid-template-columns:1fr 1fr;gap:12px}
+  .feature{padding:16px 14px}
+  .feature .ico{width:40px;height:40px;border-radius:12px;margin-bottom:10px}
+  .feature .ico svg{width:20px;height:20px}
+  .feature h3{font-size:15px;margin-bottom:4px;line-height:1.3}
+  .feature p{font-size:13px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  /* To'lov turlari: 2×2 kartalar, "kimga mos" yozuvi pastdagi panelda bor */
+  .pay-cards{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+  .pay-card{padding:14px}
+  .pay-card b{font-size:15px}
+  .pay-card span{font-size:13px}
+  .pay-card small{display:none}
+  .pay-info h3{font-size:20px}
+  .pay-info p{margin-bottom:14px}
+  /* Footer: modellar ro'yxati menyuda bor — telefonda yashiramiz, qolganini 2 ustun */
+  .footer{padding:44px 0 24px}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:28px 18px}
+  .footer-grid>div:first-child{grid-column:1/-1}
+  .footer-grid>div:nth-child(2){display:none}
+  .footer ul{font-size:13px;gap:8px}
+  .footer-bottom{margin-top:28px;padding-top:18px}
 }
 
 /* =========================================================
