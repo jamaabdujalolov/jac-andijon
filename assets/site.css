@@ -48,7 +48,6 @@ html[data-theme="dark"] .header.scrolled .logo-blue{display:none}
 html[data-theme="dark"] .header.scrolled .logo-white{display:block}
 html[data-theme="dark"] .header.scrolled .lang button.active,
 html[data-theme="dark"] .filter.active,
-html[data-theme="dark"] .form-tabs button.active,
 html[data-theme="dark"] .inst-table td.sel{background:var(--blue);border-color:var(--blue);color:#fff}
 html[data-theme="dark"] .footer,
 html[data-theme="dark"] #payment{border-top:1px solid var(--line)}
@@ -428,9 +427,6 @@ input[type=range]{width:100%;accent-color:var(--blue);height:6px;cursor:pointer}
 .pill small{display:block;color:var(--muted);font-size:12px}
 .pill b{font-size:16px}
 .form-card{background:var(--surface);border-radius:20px;padding:34px;box-shadow:0 20px 60px rgba(10,26,38,.12);border:1px solid var(--line)}
-.form-tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;background:var(--bg);padding:5px;border-radius:14px;margin-bottom:24px}
-.form-tabs button{border:0;background:transparent;padding:11px 6px;border-radius:10px;font-weight:700;font-size:14px;color:var(--muted);cursor:pointer}
-.form-tabs button.active{background:var(--navy);color:#fff}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
 .form-grid .full{grid-column:1/-1}
 .form-card .note{margin-top:12px;text-align:center}
