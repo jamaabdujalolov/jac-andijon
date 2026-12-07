@@ -47,8 +47,7 @@ html[data-theme="dark"] .header.scrolled{box-shadow:0 1px 0 var(--line)}
 html[data-theme="dark"] .header.scrolled .logo-blue{display:none}
 html[data-theme="dark"] .header.scrolled .logo-white{display:block}
 html[data-theme="dark"] .header.scrolled .lang button.active,
-html[data-theme="dark"] .filter.active,
-html[data-theme="dark"] .inst-table td.sel{background:var(--blue);border-color:var(--blue);color:#fff}
+html[data-theme="dark"] .filter.active{background:var(--blue);border-color:var(--blue);color:#fff}
 html[data-theme="dark"] .footer,
 html[data-theme="dark"] #payment{border-top:1px solid var(--line)}
 html[data-theme="dark"] .toast{border:1px solid var(--line);border-left:4px solid var(--blue)}
@@ -294,18 +293,8 @@ a.news-card:hover .news-img img{transform:scale(1.04)}
 #payment .section-head p{color:rgba(255,255,255,.65)}
 #payment .eyebrow{color:var(--blue)}
 /* 4 ta to'lov turi kartasi */
-.pay-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:30px}
-.pay-card{display:flex;flex-direction:column;gap:6px;text-align:left;padding:20px;border-radius:var(--radius);border:1px solid rgba(255,255,255,.12);background:var(--navy-2);color:#fff;font:inherit;cursor:pointer;transition:border-color .2s ease,background .2s ease}
-.pay-card b{font-size:17px}
-.pay-card span{font-size:14px;line-height:1.45;color:rgba(255,255,255,.8)}
-.pay-card small{margin-top:auto;padding-top:6px;font-size:12px;line-height:1.45;color:rgba(255,255,255,.55)}
-.pay-card em{font-style:normal;font-weight:700;color:var(--blue)}
-.pay-card i{font-style:normal}
-.pay-card:hover{border-color:var(--blue)}
-.pay-card.active{border-color:var(--blue);background:rgba(0,180,220,.14);box-shadow:inset 0 0 0 1px var(--blue)}
 .pay-panel{display:none}
 .pay-panel.active{display:block}
-.pay-panel.single{max-width:760px;margin:0 auto}
 .pay-split{display:grid;grid-template-columns:1fr 1.05fr;gap:30px;align-items:start}
 .pay-info{background:var(--navy-2);border-radius:var(--radius);padding:32px;border:1px solid rgba(255,255,255,.08)}
 .pay-info h3{font-size:24px;margin-bottom:12px}
@@ -367,49 +356,8 @@ input[type=range]{width:100%;accent-color:var(--blue);height:6px;cursor:pointer}
 .pop-rate{font-size:12px;color:rgba(255,255,255,.7)}
 .pop-card b{font-size:17px;color:var(--blue);white-space:nowrap}
 .pop-card small{font-size:12px;color:rgba(255,255,255,.6)}
-.pop-toggle{display:block;margin:18px auto 0;padding:12px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font:inherit;font-weight:600;cursor:pointer;transition:.2s}
-.pop-toggle:hover{border-color:var(--blue);color:var(--blue)}
-/* Muddatli to'lov jadvali */
-#instCard{margin-top:18px}
-.inst-card{background:var(--surface);color:var(--text);border-radius:20px;padding:30px;box-shadow:0 30px 60px rgba(0,0,0,.3)}
-.inst-top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:20px}
-.inst-bank{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--blue-dark)}
-.inst-top h3{font-size:24px}
-.inst-chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:700;font-size:13px;cursor:pointer;transition:.15s}
-.chip:hover{border-color:var(--blue)}
-.chip.active{background:var(--blue);border-color:var(--blue);color:#fff}
-.inst-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:linear-gradient(120deg,var(--navy),var(--navy-2));color:#fff;border-radius:14px;padding:18px 22px;margin-bottom:14px}
-.inst-head small{display:block;color:rgba(255,255,255,.6);font-size:12px}
-.inst-head b{font-size:22px}
-.inst-head .inst-price{font-size:clamp(22px,3vw,30px);font-weight:800;color:var(--blue)}
-.inst-head .inst-cash{font-size:12px;color:rgba(255,255,255,.6);text-align:right}
-.inst-legend{font-size:13px;color:var(--muted);margin-bottom:12px}
-.zero-dot{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--blue-soft);border:1px solid var(--blue);vertical-align:-1px}
-.inst-table-wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--line)}
-.inst-table{width:100%;min-width:760px;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums}
-.inst-table thead th{background:var(--blue);color:#fff;padding:12px 8px;font-size:14px}
-.inst-table thead th:first-child{text-align:left;padding-left:16px}
-.inst-table tbody th{text-align:left;padding:10px 16px;background:var(--bg);border-top:1px solid var(--line);white-space:nowrap}
-.inst-table tbody th small{display:block;color:var(--blue-dark);font-size:12px}
-.inst-table tbody th b{font-size:14px}
-.inst-table td{padding:10px 6px;border-top:1px solid var(--line);border-left:1px solid var(--line);cursor:pointer;transition:.15s}
-.inst-table td small{display:block;font-size:11px;color:var(--muted)}
-.inst-table td b{font-size:14px;color:var(--ink);white-space:nowrap}
-.inst-table td.zero{background:var(--blue-soft)}
-.inst-table td.zero small{color:var(--blue-dark);font-weight:700}
-.inst-table td:hover{background:var(--hover-cell)}
-.inst-table td.sel{background:var(--navy)}
-.inst-table td.sel b,.inst-table td.sel small{color:#fff}
-.inst-summary{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:16px;align-items:center;margin:18px 0 10px;padding:18px 20px;border-radius:14px;background:var(--blue-soft)}
-.inst-summary small{display:block;color:var(--muted);font-size:12px}
-.inst-summary b{font-size:17px;color:var(--ink)}
-.inst-summary .big b{font-size:22px;color:var(--blue-dark)}
 .car-inst{font-size:12px;color:var(--muted);margin-top:4px}
 .car-inst b{font-size:13px!important;color:var(--blue-dark)!important}
-.calc-mode{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);padding:4px;border-radius:12px;margin-bottom:20px}
-.calc-mode button{border:0;background:transparent;padding:10px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;color:var(--muted)}
-.calc-mode button.active{background:var(--surface);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08)}
 
 /* =========================================================
    7. ARIZA FORMASI (TEST DRAYV / BUYURTMA)
@@ -520,7 +468,6 @@ input[type=range]{width:100%;accent-color:var(--blue);height:6px;cursor:pointer}
   .burger{display:block}
   .header-phone span{display:none}
   #booking .container,.pay-split{grid-template-columns:1fr}
-  .pay-cards{grid-template-columns:repeat(2,1fr)}
   .pop-grid{grid-template-columns:1fr}
   /* Telefon/planshet: slaydlar oddiy oqimda, bitta katakda ustma-ust turadi.
      Hero balandligi eng uzun slaydga qarab o'sadi — matn hech qachon
@@ -549,8 +496,6 @@ input[type=range]{width:100%;accent-color:var(--blue);height:6px;cursor:pointer}
   .hero-actions{margin-top:22px}
   .hero-count{display:none}
   .modal-box{grid-template-columns:1fr}
-  .inst-summary{grid-template-columns:1fr 1fr}
-  .inst-summary .btn{grid-column:1/-1}
   .modal-visual{padding:50px 20px 20px}
 }
 @media (max-width:600px){
@@ -561,8 +506,6 @@ input[type=range]{width:100%;accent-color:var(--blue);height:6px;cursor:pointer}
   .form-grid{grid-template-columns:1fr}
   .footer-grid{grid-template-columns:1fr}
   .form-card,.calc,.pay-info{padding:22px}
-  .pay-cards{grid-template-columns:1fr;gap:10px}
-  .pay-card{padding:16px 18px}
   .calc-prices b{font-size:14px}
   .logo span{display:none}
   .hero-arrow{width:38px;height:38px}
@@ -598,12 +541,6 @@ input[type=range]{width:100%;accent-color:var(--blue);height:6px;cursor:pointer}
   .feature .ico svg{width:20px;height:20px}
   .feature h3{font-size:15px;margin-bottom:4px;line-height:1.3}
   .feature p{font-size:13px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-  /* To'lov turlari: 2×2 kartalar, "kimga mos" yozuvi pastdagi panelda bor */
-  .pay-cards{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
-  .pay-card{padding:14px}
-  .pay-card b{font-size:15px}
-  .pay-card span{font-size:13px}
-  .pay-card small{display:none}
   .pay-info h3{font-size:20px}
   .pay-info p{margin-bottom:14px}
   /* Footer: modellar ro'yxati menyuda bor — telefonda yashiramiz, qolganini 2 ustun */
