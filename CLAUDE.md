@@ -39,6 +39,7 @@ Sotuvdagi modellar: M3, M3 VAN, M4, SUNRAY, SUNRAY VAN, T8, T9, RF8, JS8.
 - Server/backend yo'q: ariza formasi matnni nusxalab Telegram chatini ochadi. Telegram xabari doim o'zbekcha.
 - Parol, token, API kalit yoki bot tokenini hech qachon faylga yozma.
 - Tekshirish: `.claude/launch.json` dagi "site" lokal serveri orqali (preview `data:` rejimida rasmlar yuklanmaydi).
+- Kesh: HTML dagi CSS/JS havolalarida `?v=YYYYMMDD` bor. CSS yoki JS o'zgarsa, 3 ta sahifada (index, models/model, news/news) versiyani yangila — aks holda telefonlar eski faylni ko'rsatadi.
 
 ## Ish tartibi
 1. Katta o'zgarishdan oldin qisqa reja ko'rsat va tasdiq kut. Kichik tuzatishni darhol qil.
