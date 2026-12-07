@@ -481,7 +481,7 @@ function initHero() {
           <h2>${L(s.title)}</h2>
           <p class="lead">${L(s.text)}</p>
           <div>
-            ${s.car.price ? `<div class="hslide-price">${t("hero.cash")} <b>${fmt(s.car.price)}</b>${s.car.installmentPrice ? `<em>${t("hero.inst")}</em>` : ""}</div>` : ""}
+            ${s.car.installmentPrice ? `<div class="hslide-price">${t("price.label")}: <b>${fmt(s.car.installmentPrice)}</b><em>${t("hero.inst")}</em></div>` : ""}
             <div class="hero-actions">
               <a href="#booking" class="btn btn-primary" data-booking="test" data-model="${s.car.name}">${t("hero.book")}</a>
               ${s.car.page

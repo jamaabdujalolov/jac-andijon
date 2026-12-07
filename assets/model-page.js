@@ -120,9 +120,9 @@ function renderModelPage() {
           <div class="tagline">${L(car.tagline)}</div>
           <p class="desc">${L(car.desc)}</p>
           <div class="mp-price">
-            ${car.price
-              ? `<small>${t("price.cash")}${car.trim ? ` · ${t("price.trim", { t: t("trim." + car.trim) })}` : ""}</small>
-                 <div class="amount">${fmt(car.price)}</div>${instLine(car)}`
+            ${car.installmentPrice
+              ? `<small>${t("price.label")}${car.trim ? ` · ${t("price.trim", { t: t("trim." + car.trim) })}` : ""}</small>
+                 <div class="amount">${fmt(car.installmentPrice)}</div>`
               : `<small>${t("price.label")}</small><div class="amount ask">${t("price.ask")}</div>`}
             <a href="#lead" class="btn btn-gradient btn-block">${t("hero.book")}</a>
           </div>
