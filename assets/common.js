@@ -372,7 +372,11 @@ function initCommon() {
 
   // Header: bosh sahifada pastga tushganda oq, boshqa sahifalarda doim oq
   const header = $("#header");
-  const onScroll = () => header.classList.toggle("scrolled", PAGE !== "home" || window.scrollY > 40);
+  const onScroll = () => {
+    header.classList.toggle("scrolled", PAGE !== "home" || window.scrollY > 40);
+    // Bosh sahifa boshida (hero) pastki tugmalar yashirin — faqat telefonda (CSS)
+    document.body.classList.toggle("at-top", PAGE === "home" && window.scrollY < 300);
+  };
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 
