@@ -255,11 +255,11 @@ html[lang^="zh"] body{font-family:"Montserrat","PingFang SC","Microsoft YaHei","
 .car-specs{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted);padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .car-specs span{display:flex;align-items:center;gap:6px}
 .car-specs svg{width:16px;height:16px;color:var(--blue-dark)}
-.car-price{margin:16px 0 18px}
+.car-price{margin:auto 0 18px;padding-top:16px}
 .car-price small{color:var(--muted);font-size:12px;display:block}
 .car-price b{font-size:22px;color:var(--ink)}
 .car-price b.ask{font-size:16px;color:var(--blue-dark)}
-.car-actions{display:grid;grid-template-columns:1fr;gap:10px;margin-top:auto}
+.car-actions{display:grid;grid-template-columns:1fr;gap:10px}
 
 /* =========================================================
    5. AFZALLIKLAR VA QADAMLAR
@@ -508,7 +508,7 @@ input[type=range]{width:100%;accent-color:var(--blue);height:6px;cursor:pointer}
   .car-body h3{font-size:20px}
   .car-body .tagline{margin:2px 0 10px}
   .car-specs{padding:10px 0;gap:12px}
-  .car-price{margin:12px 0 14px}
+  .car-price{margin:auto 0 14px;padding-top:12px}
   .car-price b{font-size:20px}
   .news-head{margin-bottom:20px}
   .news-body{padding:14px 16px 18px}
