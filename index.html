@@ -261,51 +261,21 @@
     </div>
 
     <form class="form-card reveal" id="bookingForm" novalidate>
-      <div class="form-tabs" id="formTabs">
-        <button type="button" class="active" data-type="test" data-i18n="nav.test"></button>
-        <button type="button" data-type="order" data-i18n="form.order"></button>
-      </div>
       <div class="form-grid">
         <div class="field">
           <label for="fName" data-i18n="form.name"></label>
-          <input class="input" id="fName" name="name" data-i18n-ph="form.name.ph" required>
+          <input class="input" id="fName" name="name" data-i18n-ph="form.name.ph" autocomplete="given-name" required>
         </div>
         <div class="field">
-          <label for="fPhone" data-i18n="form.phone"></label>
-          <input class="input" id="fPhone" name="phone" type="tel" placeholder="+998 __ ___ __ __" required>
-        </div>
-        <div class="field full">
-          <label for="fModel" data-i18n="form.model"></label>
-          <select class="input" id="fModel" name="model" required></select>
-        </div>
-        <div class="field" data-only="test">
-          <label for="fDate" data-i18n="form.date"></label>
-          <input class="input" id="fDate" name="date" type="date">
-        </div>
-        <div class="field" data-only="test">
-          <label for="fTime" data-i18n="form.time"></label>
-          <select class="input" id="fTime" name="time">
-            <option>09:00 – 12:00</option>
-            <option>12:00 – 15:00</option>
-            <option>15:00 – 18:00</option>
-          </select>
-        </div>
-        <div class="field full hidden" data-only="order">
-          <label for="fPay" data-i18n="form.pay"></label>
-          <!-- value — Telegram xabari uchun o'zbekcha qoladi -->
-          <select class="input" id="fPay" name="pay">
-            <option value="Naqd / O'tkazma" data-i18n="pay.cash"></option>
-            <option value="Avtokredit" data-i18n="pay.credit"></option>
-            <option value="Muddatli to'lov" data-i18n="pay.inst"></option>
-            <option value="Lizing" data-i18n="pay.leasing"></option>
-          </select>
+          <label for="fSurname" data-i18n="form.surname"></label>
+          <input class="input" id="fSurname" name="surname" data-i18n-ph="form.surname.ph" autocomplete="family-name" required>
         </div>
         <div class="field full">
           <label for="fNote" data-i18n="form.note"></label>
           <textarea class="input" id="fNote" name="note" rows="3" data-i18n-ph="form.note.ph"></textarea>
         </div>
       </div>
-      <button type="submit" class="btn btn-primary btn-block" id="submitBtn"></button>
+      <button type="submit" class="btn btn-primary btn-block" id="submitBtn" data-i18n="form.send"></button>
       <p class="note" data-i18n="form.hint"></p>
     </form>
   </div>
@@ -778,15 +748,15 @@ function renderInst() {
 /* =========================================================
    ARIZA FORMASI (yuborish — assets/common.js: sendLead)
    ========================================================= */
-let formType = "test";
-let instVariantUz = ""; // jadvaldan tanlangan variant (o'zbekcha)
-const SUBMIT_KEYS = { test: "hero.book", order: "btn.order" };
-function setFormType(type, model) {
-  formType = type;
-  $$("#formTabs button").forEach(b => b.classList.toggle("active", b.dataset.type === type));
-  $$("[data-only]").forEach(el => el.classList.toggle("hidden", el.dataset.only !== type));
-  $("#submitBtn").textContent = t(SUBMIT_KEYS[type]);
-  if (model) $("#fModel").value = model;
+/* Forma bitta: Ism, Familiya, Izoh. Qaysi tugma bosilib kelingani
+   (test drayv / buyurtma, model, to'lov turi) ko'rinmaydi, lekin
+   Telegram xabarida menejer uchun yoziladi. */
+let leadCtx = {};
+function setLeadContext(btn) {
+  leadCtx = btn ? {
+    type: btn.dataset.booking, model: btn.dataset.model || "",
+    pay: btn.dataset.pay || "", variantUz: btn.dataset.noteUz || ""
+  } : {};
 }
 /* =========================================================
    AFZALLIKLAR
@@ -818,14 +788,6 @@ document.addEventListener("DOMContentLoaded", () => {
   renderCars();
   renderFeatures();
   renderNews();
-
-  // Formadagi model ro'yxati (value — Telegram uchun o'zbekcha)
-  $("#fModel").innerHTML = `<option value="">${t("form.selectModel")}</option>` + CARS.map(c => `<option>${c.name}</option>`).join("") + `<option value="Hali aniq emas">${t("form.notSure")}</option>`;
-  setFormType("test");
-
-  // Test drayv uchun minimal sana — bugun
-  const today = new Date().toISOString().split("T")[0];
-  $("#fDate").min = today;
 
   // To'lov turlari: kartalar, kalkulyator, ommabop variantlar, to'liq jadval
   setPayMode("installment");
@@ -870,12 +832,6 @@ document.addEventListener("DOMContentLoaded", () => {
     renderCars(b.dataset.filter);
   });
 
-  // Forma tablari
-  $("#formTabs").addEventListener("click", e => {
-    const b = e.target.closest("button");
-    if (b) setFormType(b.dataset.type);
-  });
-
   // Umumiy click boshqaruvi
   document.addEventListener("click", e => {
     const open = e.target.closest("[data-open]");
@@ -886,10 +842,8 @@ document.addEventListener("DOMContentLoaded", () => {
       e.preventDefault();
       closeModal();
       $("#nav").classList.remove("open");
-      setFormType(book.dataset.booking, book.dataset.model);
-      if (book.dataset.pay) $("#fPay").value = book.dataset.pay;
+      setLeadContext(book);
       if (book.dataset.note) $("#fNote").value = book.dataset.note;
-      instVariantUz = book.dataset.noteUz || "";
       $("#booking").scrollIntoView({ behavior: "smooth" });
       setTimeout(() => $("#fName").focus({ preventScroll: true }), 600);
       return;
@@ -910,19 +864,16 @@ document.addEventListener("DOMContentLoaded", () => {
   $("#carModal").addEventListener("click", e => { if (e.target.id === "carModal") closeModal(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
 
-  bindPhoneMask($("#fPhone"));
-
   // Formani yuborish
   $("#bookingForm").addEventListener("submit", async e => {
     e.preventDefault();
     const f = e.target;
-    const data = Object.fromEntries(new FormData(f));
-    data.type = formType;
-    data.variantUz = instVariantUz;
+    const form = Object.fromEntries(new FormData(f));
+    const data = { ...leadCtx, type: leadCtx.type || "lead",
+      name: form.name.trim(), surname: form.surname.trim(), note: form.note.trim() };
     const errors = [];
-    if (!data.name.trim()) errors.push(f.elements.name);
-    if (!phoneOk(data.phone)) errors.push(f.elements.phone);
-    if (!data.model) errors.push(f.elements.model);
+    if (!data.name) errors.push(f.elements.name);
+    if (!data.surname) errors.push(f.elements.surname);
     $$(".input", f).forEach(i => i.style.borderColor = "");
     if (errors.length) {
       errors.forEach(i => i.style.borderColor = "#e5484d");
@@ -932,8 +883,7 @@ document.addEventListener("DOMContentLoaded", () => {
     await sendLead(data);
     toast(t("toast.ok"));
     f.reset();
-    instVariantUz = "";
-    setFormType(formType);
+    setLeadContext(null);
   });
 
   observeReveal();

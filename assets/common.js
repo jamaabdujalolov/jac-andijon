@@ -277,16 +277,17 @@ function toast(msg) {
    Keyinchalik: Telegram bot yoki server (backend) ga ulash
    uchun shu funksiyani o'zgartiring.
    ========================================================= */
-const TYPE_TITLES = { test: "Test drayv", order: "Buyurtma", credit: "Kredit bo'yicha maslahat", contact: "Ariza (model sahifasidan)" };
+const TYPE_TITLES = { lead: "Ariza", test: "Test drayv", order: "Buyurtma", credit: "Kredit bo'yicha maslahat", contact: "Ariza (model sahifasidan)" };
 async function sendLead(data) {
   const lines = [
-    `🚗 ${TYPE_TITLES[data.type]} — JAC MOTORS Andijon`,
-    `Ism: ${data.name}`,
-    `Telefon: ${data.phone}`,
-    `Model: ${data.model}`
+    `🚗 ${TYPE_TITLES[data.type] || TYPE_TITLES.lead} — JAC MOTORS Andijon`,
+    `Ism: ${data.name}`
   ];
-  if (data.type === "test") lines.push(`Sana: ${data.date || "kelishiladi"}, ${data.time}`);
-  if (data.type === "order") lines.push(`To'lov turi: ${data.pay}`);
+  if (data.surname) lines.push(`Familiya: ${data.surname}`);
+  if (data.phone) lines.push(`Telefon: ${data.phone}`);
+  if (data.model) lines.push(`Model: ${data.model}`);
+  if (data.date || data.time) lines.push(`Sana: ${data.date || "kelishiladi"}, ${data.time || ""}`);
+  if (data.pay) lines.push(`To'lov turi: ${data.pay}`);
   if (data.type === "credit" && data.down) lines.push(`Boshlang'ich to'lov: ${data.down}`);
   if (data.note) lines.push(`Izoh: ${data.note}`);
   if (LANG !== "uz" && data.variantUz) lines.push(`Tanlangan variant: ${data.variantUz}`);
