@@ -49,11 +49,11 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const num = n => Math.round(n).toLocaleString("ru-RU").replace(/,/g, " ");
 const fmt = n => num(n) + " " + t("cur");
-const priceHTML = car => car.price
-  ? `<small>${t("price.cash")}${car.trim ? ` · ${t("price.trim", { t: t("trim." + car.trim) })}` : ""}</small><b>${fmt(car.price)}</b>${instLine(car)}`
-  : `<small>${t("price.label")}</small><b class="ask">${t("price.ask")}</b>${instLine(car)}`;
-const instLine = car => car.installmentPrice
-  ? `<div class="car-inst">${t("price.inst")} <b>${fmt(car.installmentPrice)}</b> · ${t("price.instTerm")}</div>` : "";
+/* Karta narxi: asosiy narx sifatida muddatli to'lov narxi (installmentPrice).
+   Naqd narx (price) ma'lumotda saqlanadi, kartada ko'rsatilmaydi. */
+const priceHTML = car => car.installmentPrice
+  ? `<small>${t("price.label")}${car.trim ? ` · ${t("price.trim", { t: t("trim." + car.trim) })}` : ""}</small><b>${fmt(car.installmentPrice)}</b>`
+  : `<small>${t("price.label")}</small><b class="ask">${t("price.ask")}</b>`;
 /* Bo'sh qiymat (null, "", "—") */
 const isEmpty = v => v === null || v === undefined || v === "" || v === "—";
 /* Texnik qiymatni tarjima qilish (kuzov va yoqilg'i — kalit, { uz, ru, ... } — tarjima, qolgani — matn) */

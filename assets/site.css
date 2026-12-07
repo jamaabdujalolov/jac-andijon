@@ -337,8 +337,6 @@ input[type=range]{width:100%;accent-color:var(--blue);height:6px;cursor:pointer}
 .pop-rate{font-size:12px;color:rgba(255,255,255,.7)}
 .pop-card b{font-size:17px;color:var(--blue);white-space:nowrap}
 .pop-card small{font-size:12px;color:rgba(255,255,255,.6)}
-.car-inst{font-size:12px;color:var(--muted);margin-top:4px}
-.car-inst b{font-size:13px!important;color:var(--blue-dark)!important}
 
 /* =========================================================
    7. ARIZA FORMASI (TEST DRAYV / BUYURTMA)
