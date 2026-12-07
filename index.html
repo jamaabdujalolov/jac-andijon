@@ -89,33 +89,9 @@
       <h2 data-i18n="pay.title"></h2>
       <p data-i18n="pay.text"></p>
     </div>
-    <!-- Muddatli to'lov (Kapitalbank): ma'lumot + kalkulyator -->
+    <!-- Muddatli to'lov (Kapitalbank): kalkulyator -->
     <div class="pay-panel wide active" data-panel="finance">
       <div class="pay-split">
-        <div class="pay-info">
-          <div data-mode-only="installment">
-            <p data-i18n="inst.how.p"></p>
-            <ul class="check-list">
-              <li data-i18n="inst.l1"></li>
-              <li data-i18n="inst.l2"></li>
-              <li data-i18n="inst.l4"></li>
-            </ul>
-            <details class="pay-acc">
-              <summary data-i18n="h.docs"></summary>
-              <ul class="check-list"><li data-i18n="credit.d1"></li></ul>
-            </details>
-            <details class="pay-acc">
-              <summary data-i18n="h.how"></summary>
-              <ol class="num-list">
-                <li data-i18n="inst.s1"></li>
-                <li data-i18n="inst.s2"></li>
-                <li data-i18n="inst.s3"></li>
-                <li data-i18n="inst.s4"></li>
-                <li data-i18n="inst.s5"></li>
-              </ol>
-            </details>
-          </div>
-        </div>
         <div class="calc" id="calc"></div>
       </div>
 
@@ -442,7 +418,6 @@ function renderCalc() {
       <select class="input" id="calcModel">${finCars().map(c => `<option value="${c.id}" ${c.id === car.id ? "selected" : ""}>${c.name}</option>`).join("")}</select>
     </div>
     <div class="calc-prices">
-      ${priceBox("calc.cashPrice", car.price, !isInst)}
       ${priceBox("inst.price", car.installmentPrice, isInst)}
     </div>
     <div class="field">
