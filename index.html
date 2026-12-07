@@ -89,36 +89,11 @@
       <h2 data-i18n="pay.title"></h2>
       <p data-i18n="pay.text"></p>
     </div>
-    <!-- 4 ta karta: bosilganda o'sha to'lov turi ochiladi -->
-    <div class="pay-cards" id="payTabs">
-      <button type="button" class="pay-card" data-pay="cash">
-        <b data-i18n="pay.cash"></b>
-        <span data-i18n="pay.cash.short"></span>
-        <small><em data-i18n="pay.fit"></em> <i data-i18n="pay.cash.fit"></i></small>
-      </button>
-      <button type="button" class="pay-card active" data-pay="installment">
-        <b data-i18n="pay.inst"></b>
-        <span data-i18n="pay.inst.short"></span>
-        <small><em data-i18n="pay.fit"></em> <i data-i18n="pay.inst.fit"></i></small>
-      </button>
-      <button type="button" class="pay-card" data-pay="credit">
-        <b data-i18n="pay.credit"></b>
-        <span data-i18n="pay.credit.short"></span>
-        <small><em data-i18n="pay.fit"></em> <i data-i18n="pay.credit.fit"></i></small>
-      </button>
-      <button type="button" class="pay-card" data-pay="leasing">
-        <b data-i18n="pay.leasing"></b>
-        <span data-i18n="pay.lease.short"></span>
-        <small><em data-i18n="pay.fit"></em> <i data-i18n="pay.lease.fit"></i></small>
-      </button>
-    </div>
-
-    <!-- Muddatli to'lov va Avtokredit — bitta umumiy kalkulyator -->
+    <!-- Muddatli to'lov (Kapitalbank): ma'lumot + kalkulyator -->
     <div class="pay-panel wide active" data-panel="finance">
       <div class="pay-split">
         <div class="pay-info">
           <div data-mode-only="installment">
-            <h3 data-i18n="pay.inst"></h3>
             <p data-i18n="inst.how.p"></p>
             <ul class="check-list">
               <li data-i18n="inst.l1"></li>
@@ -140,102 +115,14 @@
               </ol>
             </details>
           </div>
-          <div data-mode-only="credit" hidden>
-            <h3 data-i18n="pay.credit"></h3>
-            <p data-i18n="credit.p"></p>
-            <ul class="check-list">
-              <li data-i18n="credit.a1"></li>
-              <li data-i18n="credit.a2"></li>
-              <li data-i18n="credit.a3"></li>
-            </ul>
-            <details class="pay-acc">
-              <summary data-i18n="h.docs"></summary>
-              <ul class="check-list">
-                <li data-i18n="credit.d1"></li>
-                <li data-i18n="credit.d2"></li>
-                <li data-i18n="credit.d3"></li>
-                <li data-i18n="credit.d4"></li>
-              </ul>
-            </details>
-            <details class="pay-acc">
-              <summary data-i18n="h.how"></summary>
-              <ol class="num-list">
-                <li data-i18n="credit.s1"></li>
-                <li data-i18n="credit.s2"></li>
-                <li data-i18n="credit.s3"></li>
-                <li data-i18n="credit.s4"></li>
-              </ol>
-            </details>
-          </div>
         </div>
         <div class="calc" id="calc"></div>
       </div>
 
-      <!-- Ommabop variantlar + to'liq jadval (faqat muddatli to'lovda) -->
+      <!-- Ommabop variantlar -->
       <div class="pay-popular" data-mode-only="installment">
         <h3 class="pop-title" id="popTitle"></h3>
         <div class="pop-grid" id="popGrid"></div>
-        <button type="button" class="pop-toggle" id="popToggle" aria-expanded="false" aria-controls="instCard" data-i18n="pop.all"></button>
-        <div class="inst-card" id="instCard" hidden>
-          <div class="inst-top">
-            <div>
-              <span class="inst-bank">JAC × KAPITALBANK</span>
-              <h3 data-i18n="inst.title"></h3>
-            </div>
-            <div class="inst-chips" id="instChips"></div>
-          </div>
-          <div class="inst-head" id="instHead"></div>
-          <div class="inst-legend" data-i18n-html="inst.legend"></div>
-          <div class="inst-table-wrap"><table class="inst-table" id="instTable"></table></div>
-          <div class="inst-summary" id="instSummary"></div>
-          <p class="note" data-i18n="inst.note"></p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Naqd -->
-    <div class="pay-panel single" data-panel="cash">
-      <div class="pay-info">
-        <h3 data-i18n="cash.h"></h3>
-        <p data-i18n="cash.p"></p>
-        <ul class="check-list">
-          <li data-i18n="cash.a1"></li>
-          <li data-i18n="cash.a2"></li>
-          <li data-i18n="cash.a3"></li>
-        </ul>
-        <details class="pay-acc">
-          <summary data-i18n="h.how"></summary>
-          <ol class="num-list">
-            <li data-i18n="cash.s1"></li>
-            <li data-i18n="cash.s2"></li>
-            <li data-i18n="cash.s3"></li>
-            <li data-i18n="cash.s4"></li>
-          </ol>
-        </details>
-        <a href="#booking" class="btn btn-primary pay-cta" data-booking="order" data-pay="Naqd / O'tkazma" data-i18n="btn.order"></a>
-      </div>
-    </div>
-
-    <!-- Lizing -->
-    <div class="pay-panel single" data-panel="leasing">
-      <div class="pay-info">
-        <h3 data-i18n="lease.h"></h3>
-        <p data-i18n="lease.p"></p>
-        <ul class="check-list">
-          <li data-i18n="lease.a1"></li>
-          <li data-i18n="lease.a2"></li>
-          <li data-i18n="lease.a3"></li>
-        </ul>
-        <details class="pay-acc">
-          <summary data-i18n="h.docs"></summary>
-          <ul class="check-list">
-            <li data-i18n="lease.d1"></li>
-            <li data-i18n="lease.d2"></li>
-            <li data-i18n="lease.d3"></li>
-            <li data-i18n="lease.d4"></li>
-          </ul>
-        </details>
-        <a href="#booking" class="btn btn-primary pay-cta" data-booking="order" data-pay="Lizing" data-i18n="btn.consult"></a>
       </div>
     </div>
   </div>
@@ -503,7 +390,7 @@ function openCar(id) {
     <div class="modal-actions">
       <button class="btn btn-primary" data-booking="test" data-model="${car.name}">${t("nav.test")}</button>
       <button class="btn btn-outline" data-booking="order" data-model="${car.name}">${t("btn.order")}</button>
-      <button class="btn btn-outline" data-inst="${car.id}">${t("inst.title")}</button>
+      <button class="btn btn-outline" data-inst="${car.id}">${t("pay.inst")}</button>
     </div>`;
   $("#carModal").classList.add("open");
   document.body.style.overflow = "hidden";
@@ -514,12 +401,10 @@ function closeModal() {
 }
 
 /* =========================================================
-   TO'LOV KALKULYATORI — muddatli to'lov va avtokredit uchun bitta
+   TO'LOV KALKULYATORI — faqat muddatli to'lov (Kapitalbank)
    ---------------------------------------------------------
-   Muddatli to'lov: narx — installmentPrice, ustama — INSTALLMENT.rates
+   Narx — installmentPrice, ustama — INSTALLMENT.rates
    (jadval bilan bir xil hisob: instMonthly).
-   Avtokredit: narx — price (naqd), foiz — CONFIG.creditRate
-   (mijozga maydon sifatida ko'rsatilmaydi).
    CALC_DOWNS — boshlang'ich to'lov tugmalari, POPULAR_VARIANTS —
    "Ommabop variantlar" kartalari (faqat muddatli to'lov).
    Model — inst.car (to'liq jadval bilan umumiy).
@@ -527,21 +412,13 @@ function closeModal() {
 const CALC_DOWNS = [25, 30, 35, 40];
 const POPULAR_VARIANTS = [{ down: 30, months: 12 }, { down: 35, months: 18 }, { down: 50, months: 24 }];
 const fin = { mode: "installment", down: 30, months: 12 };
-const PAY_PANEL = { cash: "cash", installment: "finance", credit: "finance", leasing: "leasing" };
 
-/* Avtokredit — oylik to'lov (annuitet; avvalgi kalkulyator formulasi) */
-function creditMonthly(price, down, months, rate) {
-  const loan = price - price * down / 100;
-  const r = rate / 100 / 12;
-  return loan <= 0 ? 0 : r === 0 ? loan / months : loan * r / (1 - Math.pow(1 + r, -months));
-}
 function finCalc(car, mode, down, months) {
-  const isInst = mode === "installment";
-  const P = isInst ? car.installmentPrice : car.price;
+  const P = car.installmentPrice;
   if (!P) return null;
-  const rate = isInst ? INSTALLMENT.rates[down][INSTALLMENT.months.indexOf(months)] : CONFIG.creditRate;
+  const rate = INSTALLMENT.rates[down][INSTALLMENT.months.indexOf(months)];
   const downSum = P * down / 100;
-  const monthly = isInst ? instMonthly(P, down, months, rate) : creditMonthly(P, down, months, rate);
+  const monthly = instMonthly(P, down, months, rate);
   return { rate, downSum, monthly, total: downSum + monthly * months };
 }
 const finCars = () => CARS.filter(c => c.price || c.installmentPrice);
@@ -560,10 +437,6 @@ function renderCalc() {
   const note = r ? t(tpl, { d: fin.down, sum: fmt(r.downSum), m: fin.months, monthly: fmt(r.monthly) }) : "";
   const noteUz = r ? t(tpl, { d: fin.down, sum: num(r.downSum) + " so'm", m: fin.months, monthly: num(r.monthly) + " so'm" }, "uz") : "";
   $("#calc").innerHTML = `
-    <div class="calc-mode">
-      <button type="button" class="${isInst ? "active" : ""}" data-mode="installment">${t("pay.inst")}</button>
-      <button type="button" class="${isInst ? "" : "active"}" data-mode="credit">${t("pay.credit")}</button>
-    </div>
     <div class="field">
       <label for="calcModel">1. ${t("calc.model")}</label>
       <select class="input" id="calcModel">${finCars().map(c => `<option value="${c.id}" ${c.id === car.id ? "selected" : ""}>${c.name}</option>`).join("")}</select>
@@ -606,21 +479,12 @@ function renderPopular() {
     </button>`;
   }).join("");
 }
-function renderFinance() { renderCalc(); renderPopular(); renderInst(); }
+function renderFinance() { renderCalc(); renderPopular(); }
 
-/* Kartani bosganda to'lov turini tanlash */
-function setPayMode(pay) {
-  $$(".pay-card").forEach(c => {
-    c.classList.toggle("active", c.dataset.pay === pay);
-    c.setAttribute("aria-pressed", c.dataset.pay === pay);
-  });
-  $$(".pay-panel").forEach(p => p.classList.toggle("active", p.dataset.panel === PAY_PANEL[pay]));
-  if (PAY_PANEL[pay] === "finance") {
-    fin.mode = pay;
-    $$("[data-mode-only]").forEach(el => { el.hidden = el.dataset.modeOnly !== pay; });
-    renderCalc();
-    renderPopular();
-  }
+/* To'lov bo'limi faqat muddatli to'lov — kalkulyator va variantlarni chizish */
+function setPayMode() {
+  renderCalc();
+  renderPopular();
 }
 
 /* =========================================================
@@ -695,54 +559,13 @@ function initHero() {
   go(0);
 }
 
-/* =========================================================
-   MUDDATLI TO'LOV JADVALI
-   ========================================================= */
-/* Muddatli to'lov — oylik summa (annuitet) */
+/* Muddatli to'lov — oylik summa (annuitet, Kapitalbank jadvali bilan bir xil) */
 function instMonthly(price, down, months, rate) {
   const loan = price * (1 - down / 100);
   const r = rate / 100 / 12;
   return Math.round(r === 0 ? loan / months : loan * r / (1 - Math.pow(1 + r, -months)));
 }
-const inst = { car: "js8", down: 30, months: 12 };
-function renderInst() {
-  const cars = CARS.filter(c => c.installmentPrice);
-  let car = cars.find(c => c.id === inst.car) || cars[0];
-  inst.car = car.id;
-  const P = car.installmentPrice;
-  const M = INSTALLMENT.months;
-  const mo = t("unit.months");
-  $("#instChips").innerHTML = cars.map(c =>
-    `<button type="button" class="chip ${c.id === car.id ? "active" : ""}" data-inst-car="${c.id}">${c.name.replace("JAC ", "")}</button>`).join("");
-  $("#instHead").innerHTML = `
-    <div><small>${t("calc.model")}</small><b>${car.name}</b></div>
-    <div><small>${t("inst.price")}</small><div class="inst-price">${fmt(P)}</div>
-      ${car.price && car.price !== P ? `<div class="inst-cash">${t("inst.cash")} ${fmt(car.price)}</div>` : ""}</div>`;
-  $("#instTable").innerHTML = `
-    <thead><tr><th>${t("calc.down")}</th>${M.map(m => `<th>${m} ${mo}</th>`).join("")}</tr></thead>
-    <tbody>${Object.entries(INSTALLMENT.rates).map(([d, rates]) => `
-      <tr><th><small>${d}%</small><b>${num(P * d / 100)}</b></th>
-      ${M.map((m, i) => {
-        const sel = +d === inst.down && m === inst.months;
-        return `<td class="${rates[i] === 0 ? "zero" : ""} ${sel ? "sel" : ""}" data-d="${d}" data-m="${m}">
-          <small>${rates[i].toFixed(2)}%</small><b>${num(instMonthly(P, +d, m, rates[i]))}</b></td>`;
-      }).join("")}</tr>`).join("")}
-    </tbody>`;
-  const rate = INSTALLMENT.rates[inst.down][M.indexOf(inst.months)];
-  const downSum = P * inst.down / 100;
-  const monthly = instMonthly(P, inst.down, inst.months, rate);
-  const total = downSum + monthly * inst.months;
-  const note = t("inst.noteTpl", { d: inst.down, sum: fmt(downSum), m: inst.months, monthly: fmt(monthly) });
-  // Menejer uchun o'zbekcha nusxa (Telegram xabariga qo'shiladi)
-  const noteUz = t("inst.noteTpl", { d: inst.down, sum: num(downSum) + " so'm", m: inst.months, monthly: num(monthly) + " so'm" }, "uz");
-  $("#instSummary").innerHTML = `
-    <div><small>${t("inst.sumDown", { d: inst.down })}</small><b>${fmt(downSum)}</b></div>
-    <div class="big"><small>${t("inst.sumMonthly", { m: inst.months })}</small><b>${fmt(monthly)}</b></div>
-    <div><small>${t("inst.markup")}</small><b>${rate.toFixed(2)}%</b></div>
-    <div><small>${t("calc.total")}</small><b>${fmt(total)}</b></div>
-    <button type="button" class="btn btn-primary" data-booking="order" data-model="${car.name}" data-pay="Muddatli to'lov"
-      data-note="${note}" data-note-uz="${noteUz}">${t("inst.apply")}</button>`;
-}
+const inst = { car: "js8" }; // kalkulyatorda tanlangan model
 
 /* =========================================================
    ARIZA FORMASI (yuborish — assets/common.js: sendLead)
@@ -788,27 +611,9 @@ document.addEventListener("DOMContentLoaded", () => {
   renderFeatures();
   renderNews();
 
-  // To'lov turlari: kartalar, kalkulyator, ommabop variantlar, to'liq jadval
-  setPayMode("installment");
-  renderInst();
+  // To'lov bo'limi: muddatli to'lov kalkulyatori va ommabop variantlar
+  setPayMode();
   $("#payment").addEventListener("click", e => {
-    const mode = e.target.closest(".pay-card, [data-mode]");
-    if (mode) { setPayMode(mode.dataset.pay || mode.dataset.mode); return; }
-
-    const toggle = e.target.closest("#popToggle");
-    if (toggle) {
-      const open = $("#instCard").hidden;
-      $("#instCard").hidden = !open;
-      toggle.setAttribute("aria-expanded", open);
-      toggle.textContent = t(open ? "pop.hide" : "pop.all");
-      return;
-    }
-    // To'liq jadval: model va katakni tanlash
-    const chip = e.target.closest("[data-inst-car]");
-    if (chip) { inst.car = chip.dataset.instCar; renderFinance(); return; }
-    const cell = e.target.closest("td[data-d]");
-    if (cell) { inst.down = +cell.dataset.d; inst.months = +cell.dataset.m; renderInst(); return; }
-
     // Kalkulyator tugmalari va ommabop variantlar
     const d = e.target.closest("[data-down]"), m = e.target.closest("[data-months]"), pop = e.target.closest("[data-pop-d]");
     if (d) fin.down = +d.dataset.down;
@@ -852,8 +657,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (instBtn) {
       closeModal();
       inst.car = instBtn.dataset.inst;
-      setPayMode("installment");
-      renderInst();
+      setPayMode();
       $("#payment").scrollIntoView({ behavior: "smooth" });
     }
   });
