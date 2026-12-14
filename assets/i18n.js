@@ -483,7 +483,24 @@ Object.assign(I18N.uz, {
   "newsPage.notFound": "Yangilik topilmadi", "newsPage.toList": "Barcha yangiliklar",
   "newsPage.notFoundText": "Bunday yangilik yo'q yoki manzil noto'g'ri yozilgan. Yangiliklar ro'yxatidan tanlang.",
   "newsPage.metaTitle": "{title} | JAC MOTORS Andijon",
-  "spec.modification": "Modifikatsiya", "spec.frontSuspension": "Old osma", "spec.rearSuspension": "Orqa osma"
+  "spec.modification": "Modifikatsiya", "spec.frontSuspension": "Old osma", "spec.rearSuspension": "Orqa osma",
+  "nav.parts": "Ehtiyot qismlar",
+  "parts.metaTitle": "Ehtiyot qismlar | JAC MOTORS Andijon",
+  "parts.metaDesc": "JAC avtomobillari uchun ehtiyot qismlar — JAC MOTORS Andijon. Narx va mavjudligini menejerdan so'rang: +998 74 200 70 70",
+  "parts.eyebrow": "Ehtiyot qismlar", "parts.title": "JAC uchun ehtiyot qismlar",
+  "parts.text": "Kerakli qismni nomi yoki artikuli bo'yicha qidiring, modelingizni tanlang va buyurtma bering.",
+  "parts.searchPh": "Nomi yoki artikul", "parts.allModels": "Barcha modellar",
+  "parts.count": "Topildi: {n}", "parts.sku": "Artikul", "parts.fits": "Mos modellar",
+  "parts.fitsAsk": "Menejerdan so'rang", "parts.priceAsk": "Narxni so'rang",
+  "parts.inStock": "Omborda bor", "parts.onOrder": "Buyurtma asosida",
+  "parts.empty": "Hech narsa topilmadi. Kerakli qismni menejerimizdan so'rang.",
+  "parts.askTitle": "Kerakli qism ro'yxatda yo'qmi?",
+  "parts.askText": "Telegram orqali yozing — mavjudligi va narxini aytib beramiz.",
+  "parts.askBtn": "Telegram'da so'rash",
+  "parts.toast": "So'rov matni nusxalandi — Telegram chatiga joylab yuboring. Menejerimiz tez orada javob beradi.",
+  "partcat.filters": "Filtrlar", "partcat.brakes": "Tormoz tizimi", "partcat.engine": "Dvigatel",
+  "partcat.suspension": "Osma", "partcat.electric": "Elektrika", "partcat.body": "Kuzov qismlari", "partcat.oils": "Moylar va suyuqliklar",
+  "footer.address": "Manzil", "footer.landmark": "Mo'ljal", "footer.openMap": "Xaritada ochish"
 });
 Object.assign(I18N.ru, {
   "model.back": "Назад к моделям",
@@ -519,7 +536,24 @@ Object.assign(I18N.ru, {
   "newsPage.notFound": "Новость не найдена", "newsPage.toList": "Все новости",
   "newsPage.notFoundText": "Такой новости нет или адрес указан неверно. Выберите новость из списка.",
   "newsPage.metaTitle": "{title} | JAC MOTORS Андижан",
-  "spec.modification": "Модификация", "spec.frontSuspension": "Передняя подвеска", "spec.rearSuspension": "Задняя подвеска"
+  "spec.modification": "Модификация", "spec.frontSuspension": "Передняя подвеска", "spec.rearSuspension": "Задняя подвеска",
+  "nav.parts": "Запчасти",
+  "parts.metaTitle": "Запчасти | JAC MOTORS Андижан",
+  "parts.metaDesc": "Запчасти для автомобилей JAC — JAC MOTORS Андижан. Цену и наличие уточняйте у менеджера: +998 74 200 70 70",
+  "parts.eyebrow": "Запчасти", "parts.title": "Запчасти для JAC",
+  "parts.text": "Найдите нужную деталь по названию или артикулу, выберите модель и оформите заказ.",
+  "parts.searchPh": "Название или артикул", "parts.allModels": "Все модели",
+  "parts.count": "Найдено: {n}", "parts.sku": "Артикул", "parts.fits": "Подходит для",
+  "parts.fitsAsk": "Уточните у менеджера", "parts.priceAsk": "Цену уточняйте",
+  "parts.inStock": "В наличии", "parts.onOrder": "Под заказ",
+  "parts.empty": "Ничего не найдено. Уточните нужную деталь у нашего менеджера.",
+  "parts.askTitle": "Нужной детали нет в списке?",
+  "parts.askText": "Напишите нам в Telegram — сообщим наличие и цену.",
+  "parts.askBtn": "Спросить в Telegram",
+  "parts.toast": "Текст запроса скопирован — вставьте его в чат Telegram и отправьте. Наш менеджер скоро ответит.",
+  "partcat.filters": "Фильтры", "partcat.brakes": "Тормозная система", "partcat.engine": "Двигатель",
+  "partcat.suspension": "Подвеска", "partcat.electric": "Электрика", "partcat.body": "Кузовные детали", "partcat.oils": "Масла и жидкости",
+  "footer.address": "Адрес", "footer.landmark": "Ориентир", "footer.openMap": "Открыть на карте"
 });
 Object.assign(I18N.en, {
   "model.back": "Back to models",
@@ -555,7 +589,24 @@ Object.assign(I18N.en, {
   "newsPage.notFound": "News not found", "newsPage.toList": "All news",
   "newsPage.notFoundText": "This news item doesn't exist or the address is wrong. Please choose one from the list.",
   "newsPage.metaTitle": "{title} | JAC MOTORS Andijan",
-  "spec.modification": "Version", "spec.frontSuspension": "Front suspension", "spec.rearSuspension": "Rear suspension"
+  "spec.modification": "Version", "spec.frontSuspension": "Front suspension", "spec.rearSuspension": "Rear suspension",
+  "nav.parts": "Spare parts",
+  "parts.metaTitle": "Spare parts | JAC MOTORS Andijan",
+  "parts.metaDesc": "Spare parts for JAC vehicles — JAC MOTORS Andijan. Ask our manager for price and availability: +998 74 200 70 70",
+  "parts.eyebrow": "Spare parts", "parts.title": "Spare parts for JAC",
+  "parts.text": "Search for a part by name or part number, choose your model and place an order.",
+  "parts.searchPh": "Name or part number", "parts.allModels": "All models",
+  "parts.count": "Found: {n}", "parts.sku": "Part number", "parts.fits": "Fits",
+  "parts.fitsAsk": "Ask our manager", "parts.priceAsk": "Ask for price",
+  "parts.inStock": "In stock", "parts.onOrder": "On order",
+  "parts.empty": "Nothing found. Ask our manager about the part you need.",
+  "parts.askTitle": "Can't find the part you need?",
+  "parts.askText": "Message us on Telegram — we'll tell you availability and price.",
+  "parts.askBtn": "Ask on Telegram",
+  "parts.toast": "Your request has been copied — paste it into the Telegram chat and send it. Our manager will reply soon.",
+  "partcat.filters": "Filters", "partcat.brakes": "Brakes", "partcat.engine": "Engine",
+  "partcat.suspension": "Suspension", "partcat.electric": "Electrics", "partcat.body": "Body parts", "partcat.oils": "Oils and fluids",
+  "footer.address": "Address", "footer.landmark": "Landmark", "footer.openMap": "Open in maps"
 });
 Object.assign(I18N.zh, {
   "model.back": "返回车型",
@@ -591,7 +642,24 @@ Object.assign(I18N.zh, {
   "newsPage.notFound": "未找到该新闻", "newsPage.toList": "全部新闻",
   "newsPage.notFoundText": "该新闻不存在或地址有误，请从新闻列表中选择。",
   "newsPage.metaTitle": "{title} | JAC MOTORS 安集延",
-  "spec.modification": "车型版本", "spec.frontSuspension": "前悬架", "spec.rearSuspension": "后悬架"
+  "spec.modification": "车型版本", "spec.frontSuspension": "前悬架", "spec.rearSuspension": "后悬架",
+  "nav.parts": "配件",
+  "parts.metaTitle": "配件 | JAC MOTORS 安集延",
+  "parts.metaDesc": "江淮汽车配件——JAC MOTORS 安集延。价格和库存请咨询销售顾问：+998 74 200 70 70",
+  "parts.eyebrow": "配件", "parts.title": "江淮汽车配件",
+  "parts.text": "按名称或零件号搜索所需配件，选择您的车型并下单。",
+  "parts.searchPh": "名称或零件号", "parts.allModels": "全部车型",
+  "parts.count": "找到：{n}", "parts.sku": "零件号", "parts.fits": "适用车型",
+  "parts.fitsAsk": "请咨询销售顾问", "parts.priceAsk": "价格请咨询",
+  "parts.inStock": "现货", "parts.onOrder": "需预订",
+  "parts.empty": "未找到结果。请向我们的销售顾问咨询所需配件。",
+  "parts.askTitle": "列表中没有您需要的配件？",
+  "parts.askText": "请通过 Telegram 联系我们——我们会告知库存和价格。",
+  "parts.askBtn": "在 Telegram 咨询",
+  "parts.toast": "咨询内容已复制——请粘贴到 Telegram 聊天中发送。我们的销售顾问将尽快回复。",
+  "partcat.filters": "滤清器", "partcat.brakes": "制动系统", "partcat.engine": "发动机",
+  "partcat.suspension": "悬架", "partcat.electric": "电气", "partcat.body": "车身件", "partcat.oils": "油液",
+  "footer.address": "地址", "footer.landmark": "地标", "footer.openMap": "在地图中打开"
 });
 
 /* Matn olish: t("kalit", { x: qiymat }) */

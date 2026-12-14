@@ -2,8 +2,8 @@
    UMUMIY KOD — bosh sahifa va model sahifalari uchun
    ---------------------------------------------------------
    Ulanish tartibi (har bir sahifada):
-     assets/i18n.js → data/models.js → data/news.js → assets/common.js → sahifa kodi
-   <body data-page="home|model|news" data-base="" | "../">
+     assets/i18n.js → data/models.js → data/news.js | data/parts.js → assets/common.js → sahifa kodi
+   <body data-page="home|model|news|parts" data-base="" | "../">
      data-base — sahifadan sayt ildiziga yo'l (models/ ichida "../").
    ========================================================= */
 
@@ -17,6 +17,12 @@ const CONFIG = {
   telegramChannel: "jacmotors_andijon",
   instagram: "https://www.instagram.com/jacmotors_andijon/",
   youtube: "https://www.youtube.com/@Jacmotorsandijon/videos",
+  // Salon manzili (footer'dagi "Manzil" ustuni). address va mapQuery ikkalasi bo'sh bo'lsa ustun ko'rsatilmaydi.
+  // Matn yoki to'rt tilda { uz, ru, en, zh }. O'ylab topmang — aniq ma'lumotni yozing.
+  address: null,       // masalan "Andijon sh., ... ko'chasi, 1-uy"
+  landmark: null,      // mo'ljal, masalan "... yonida"
+  mapQuery: "40.752410,72.292018",      // xaritadagi nuqta: "40.7821,72.3442" (kenglik,uzunlik) yoki manzil matni
+  mapUrl: "https://maps.google.com/maps?q=40.752410,72.292018&ll=40.752410,72.292018&z=16",      // bosilganda ochiladigan havola (Yandex/Google "Ulashish" havolasi)
   // Kalkulyator boshlang'ich qiymatlari (taxminiy, o'zgartiring)
   creditRate: 24,      // avtokredit yillik foizi, %
 };
@@ -31,6 +37,8 @@ const homeLink = hash => PAGE === "home" ? hash : BASE + "index.html" + hash;
 const modelUrl = car => BASE + "models/model.html?m=" + encodeURIComponent(car.slug);
 /* Yangilik sahifasi (data/news.js) */
 const newsUrl = n => BASE + "news/news.html?n=" + encodeURIComponent(n.slug);
+/* Ehtiyot qismlar sahifasi (data/parts.js) */
+const partsUrl = () => BASE + "parts/parts.html";
 /* Yangilik kartasi — bosh sahifada va yangilik sahifasidagi "Boshqa yangiliklar"da */
 const newsCard = n => `
   <a class="news-card reveal" href="${newsUrl(n)}">
@@ -157,6 +165,27 @@ function modelsMenu() {
   </div>`;
 }
 
+const hasLocation = () => !isEmpty(L(CONFIG.address)) || !isEmpty(CONFIG.mapQuery);
+/* Footer'dagi "Manzil" ustuni: manzil, mo'ljal va kichik xarita (manzil ham, xarita nuqtasi ham bo'lmasa — yo'q) */
+const SVG_PIN = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>`;
+const SVG_FLAG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>`;
+function locationColumn() {
+  if (!hasLocation()) return "";
+  const q = CONFIG.mapQuery || L(CONFIG.address);
+  const href = CONFIG.mapUrl || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+  return `
+      <div class="f-loc-col">
+        <h5 data-i18n="footer.address"></h5>
+        <ul>
+          ${isEmpty(L(CONFIG.address)) ? "" : `<li class="f-loc-li">${SVG_PIN}<span>${L(CONFIG.address)}</span></li>`}
+          ${isEmpty(L(CONFIG.landmark)) ? "" : `<li class="f-loc-li">${SVG_FLAG}<span><span data-i18n="footer.landmark"></span>: ${L(CONFIG.landmark)}</span></li>`}
+        </ul>
+        <a class="f-map" href="${href}" target="_blank" rel="noopener" data-i18n-aria="footer.openMap">
+          <iframe src="https://www.google.com/maps?q=${encodeURIComponent(q)}&z=16&output=embed" loading="lazy" tabindex="-1" aria-hidden="true" title=""></iframe>
+        </a>
+      </div>`;
+}
+
 function renderChrome() {
   const tg = `https://t.me/${CONFIG.telegramUser}`;
   $("#header").innerHTML = `
@@ -167,12 +196,11 @@ function renderChrome() {
       <span>ANDIJON</span>
     </a>
     <nav class="nav" id="nav">
-      <a href="${homeLink("#home")}" data-i18n="nav.home"></a>
       ${modelsMenu()}
       <a href="${homeLink("#payment")}" data-i18n="nav.payment"></a>
+      <a href="${partsUrl()}" data-i18n="nav.parts"${PAGE === "parts" ? ' aria-current="page"' : ""}></a>
       <a href="${homeLink("#news")}" data-i18n="news.eyebrow"></a>
       <a href="${homeLink("#booking")}" data-i18n="nav.test"></a>
-      <a href="${homeLink("#contacts")}" data-i18n="nav.contacts"></a>
     </nav>
     <div class="header-right">
       <button type="button" class="lang-btn" id="langBtn" aria-haspopup="dialog" data-i18n-aria="lang.title">
@@ -207,7 +235,7 @@ function renderChrome() {
 
   $("#contacts").innerHTML = `
   <div class="container">
-    <div class="footer-grid">
+    <div class="footer-grid${hasLocation() ? " has-loc" : ""}">
       <div>
         <img src="${asset("assets/logo-white.webp")}" alt="JAC">
         <p style="font-size:14px;max-width:300px" data-i18n="footer.about"></p>
@@ -226,6 +254,7 @@ function renderChrome() {
         <ul>
           <li><a href="${homeLink("#models")}" data-i18n="footer.l1"></a></li>
           <li><a href="${homeLink("#payment")}" data-i18n="nav.payment"></a></li>
+          <li><a href="${partsUrl()}" data-i18n="nav.parts"></a></li>
           <li><a ${testAttrs()} data-i18n="nav.test"></a></li>
           <li><a href="${homeLink("#booking")}" ${PAGE === "home" ? 'data-booking="order"' : ""} data-i18n="btn.order"></a></li>
         </ul>
@@ -238,9 +267,9 @@ function renderChrome() {
           <li><a href="https://t.me/${CONFIG.telegramChannel}" target="_blank" rel="noopener" data-i18n="footer.channel"></a></li>
           <li><a href="${CONFIG.instagram}" target="_blank" rel="noopener">Instagram</a></li>
           <li><a href="${CONFIG.youtube}" target="_blank" rel="noopener">YouTube</a></li>
-          <!-- TODO: manzil va ish vaqtini qo'shing -->
         </ul>
       </div>
+      ${locationColumn()}
     </div>
     <div class="footer-bottom">
       <span>© ${new Date().getFullYear()} <span data-i18n="footer.rights"></span></span>
@@ -277,12 +306,12 @@ function toast(msg) {
    Keyinchalik: Telegram bot yoki server (backend) ga ulash
    uchun shu funksiyani o'zgartiring.
    ========================================================= */
-const TYPE_TITLES = { lead: "Ariza", test: "Test drayv", order: "Buyurtma", credit: "Kredit bo'yicha maslahat", contact: "Ariza (model sahifasidan)" };
+const TYPE_TITLES = { lead: "Ariza", test: "Test drayv", order: "Buyurtma", credit: "Kredit bo'yicha maslahat", contact: "Ariza (model sahifasidan)", part: "Ehtiyot qism so'rovi" };
 async function sendLead(data) {
-  const lines = [
-    `🚗 ${TYPE_TITLES[data.type] || TYPE_TITLES.lead} — JAC MOTORS Andijon`,
-    `Ism: ${data.name}`
-  ];
+  const lines = [`🚗 ${TYPE_TITLES[data.type] || TYPE_TITLES.lead} — JAC MOTORS Andijon`];
+  if (data.name) lines.push(`Ism: ${data.name}`);
+  if (data.part) lines.push(`Ehtiyot qism: ${data.part}`);
+  if (data.sku) lines.push(`Artikul: ${data.sku}`);
   if (data.surname) lines.push(`Familiya: ${data.surname}`);
   if (data.phone) lines.push(`Telefon: ${data.phone}`);
   if (data.model) lines.push(`Model: ${data.model}`);
