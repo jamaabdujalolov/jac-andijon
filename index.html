@@ -116,10 +116,6 @@
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div>
           <div><small data-i18n="book.call"></small><b>+998 74 200 70 70</b></div>
         </a>
-        <a class="pill" href="https://t.me/jamaabdujalolovv" target="_blank" rel="noopener">
-          <div class="ico" style="background:#29A9EB"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.8 15.3l-.4 5.3c.6 0 .8-.2 1.1-.5l2.6-2.5 5.4 4c1 .5 1.7.3 2-.9l3.6-17c.3-1.5-.6-2.1-1.6-1.7L1.4 9.9c-1.4.6-1.4 1.4-.2 1.7l5.4 1.7L19 5.5c.6-.4 1.1-.2.7.2z"/></svg></div>
-          <div><small data-i18n="book.tg"></small><b>@jamaabdujalolovv</b></div>
-        </a>
       </div>
     </div>
 
@@ -132,6 +128,10 @@
         <div class="field">
           <label for="fSurname" data-i18n="form.surname"></label>
           <input class="input" id="fSurname" name="surname" data-i18n-ph="form.surname.ph" autocomplete="family-name" required>
+        </div>
+        <div class="field full">
+          <label for="fPhone" data-i18n="form.phone"></label>
+          <input class="input" id="fPhone" name="phone" type="tel" inputmode="tel" placeholder="+998 __ ___ __ __" autocomplete="tel" required>
         </div>
         <div class="field full">
           <label for="fNote" data-i18n="form.note"></label>
@@ -545,7 +545,7 @@ const inst = { car: "js8" }; // kalkulyatorda tanlangan model
 /* =========================================================
    ARIZA FORMASI (yuborish — assets/common.js: sendLead)
    ========================================================= */
-/* Forma bitta: Ism, Familiya, Izoh. Qaysi tugma bosilib kelingani
+/* Forma bitta: Ism, Familiya, Telefon, Izoh. Qaysi tugma bosilib kelingani
    (test drayv / buyurtma, model, to'lov turi) ko'rinmaydi, lekin
    Telegram xabarida menejer uchun yoziladi. */
 let leadCtx = {};
@@ -643,15 +643,17 @@ document.addEventListener("DOMContentLoaded", () => {
   document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
 
   // Formani yuborish
+  bindPhoneMask($("#fPhone"));
   $("#bookingForm").addEventListener("submit", async e => {
     e.preventDefault();
     const f = e.target;
     const form = Object.fromEntries(new FormData(f));
     const data = { ...leadCtx, type: leadCtx.type || "lead",
-      name: form.name.trim(), surname: form.surname.trim(), note: form.note.trim() };
+      name: form.name.trim(), surname: form.surname.trim(), phone: form.phone.trim(), note: form.note.trim() };
     const errors = [];
     if (!data.name) errors.push(f.elements.name);
     if (!data.surname) errors.push(f.elements.surname);
+    if (!phoneOk(data.phone)) errors.push(f.elements.phone);
     $$(".input", f).forEach(i => i.style.borderColor = "");
     if (errors.length) {
       errors.forEach(i => i.style.borderColor = "#e5484d");
