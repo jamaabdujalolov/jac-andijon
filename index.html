@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="assets/site.css?v=20261214">
+<link rel="stylesheet" href="assets/site.css?v=20261215">
 </head>
 <body data-page="home" data-base="">
 
@@ -138,6 +138,7 @@
           <textarea class="input" id="fNote" name="note" rows="3" data-i18n-ph="form.note.ph"></textarea>
         </div>
       </div>
+      <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button type="submit" class="btn btn-primary btn-block" id="submitBtn" data-i18n="form.send"></button>
       <p class="note" data-i18n="form.hint"></p>
     </form>
@@ -155,10 +156,10 @@
   </div>
 </div>
 
-<script src="assets/i18n.js?v=20261214"></script>
-<script src="data/models.js?v=20261214"></script>
-<script src="data/news.js?v=20261214"></script>
-<script src="assets/common.js?v=20261214"></script>
+<script src="assets/i18n.js?v=20261215"></script>
+<script src="data/models.js?v=20261215"></script>
+<script src="data/news.js?v=20261215"></script>
+<script src="assets/common.js?v=20261215"></script>
 <script>
 /* Bosh sahifa kodi. Umumiy funksiyalar: assets/common.js */
 
@@ -547,7 +548,7 @@ const inst = { car: "js8" }; // kalkulyatorda tanlangan model
    ========================================================= */
 /* Forma bitta: Ism, Familiya, Telefon, Izoh. Qaysi tugma bosilib kelingani
    (test drayv / buyurtma, model, to'lov turi) ko'rinmaydi, lekin
-   Telegram xabarida menejer uchun yoziladi. */
+   amoCRM'dagi izohda menejer uchun yoziladi. */
 let leadCtx = {};
 function setLeadContext(btn) {
   leadCtx = btn ? {
@@ -660,10 +661,7 @@ document.addEventListener("DOMContentLoaded", () => {
       toast(t("toast.err"));
       return;
     }
-    await sendLead(data);
-    toast(t("toast.ok"));
-    f.reset();
-    setLeadContext(null);
+    if (await submitLead(f, data)) setLeadContext(null);
   });
 
   observeReveal();

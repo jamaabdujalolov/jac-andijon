@@ -1,0 +1,23 @@
+jacandijon.uz {
+	encode gzip
+
+	# Ariza qabul qiluvchi dastur (server/lead.py)
+	handle /api/* {
+		reverse_proxy 127.0.0.1:8787
+	}
+
+	handle {
+		root * /var/www/jac
+		@hidden path /.git /.git/* /.claude /.claude/* /server /server/* /CLAUDE.md /.gitignore /.gitattributes
+		respond @hidden 404
+
+		@html path *.html /
+		header @html Cache-Control "no-cache"
+
+		file_server
+	}
+}
+
+www.jacandijon.uz {
+	redir https://jacandijon.uz{uri} permanent
+}

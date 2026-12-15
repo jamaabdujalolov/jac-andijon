@@ -13,7 +13,6 @@
 const CONFIG = {
   phone: "+998742007070",
   phoneText: "+998 74 200 70 70",
-  telegramUser: "jamaabdujalolovv",
   telegramChannel: "jacmotors_andijon",
   instagram: "https://www.instagram.com/jacmotors_andijon/",
   youtube: "https://www.youtube.com/@Jacmotorsandijon/videos",
@@ -187,7 +186,6 @@ function locationColumn() {
 }
 
 function renderChrome() {
-  const tg = `https://t.me/${CONFIG.telegramUser}`;
   $("#header").innerHTML = `
   <div class="container">
     <a href="${homeLink("#home")}" class="logo" aria-label="JAC MOTORS Andijon">
@@ -263,7 +261,6 @@ function renderChrome() {
         <h5 data-i18n="nav.contacts"></h5>
         <ul>
           <li><a href="tel:${CONFIG.phone}">${CONFIG.phoneText}</a></li>
-          <li><a href="${tg}" target="_blank" rel="noopener">Telegram: @${CONFIG.telegramUser}</a></li>
           <li><a href="https://t.me/${CONFIG.telegramChannel}" target="_blank" rel="noopener" data-i18n="footer.channel"></a></li>
           <li><a href="${CONFIG.instagram}" target="_blank" rel="noopener">Instagram</a></li>
           <li><a href="${CONFIG.youtube}" target="_blank" rel="noopener">YouTube</a></li>
@@ -280,7 +277,6 @@ function renderChrome() {
   document.body.insertAdjacentHTML("beforeend", `
   <div class="toast" id="toast"></div>
   <div class="floating">
-    <a href="${tg}" class="f-tg" target="_blank" rel="noopener" aria-label="Telegram">${SVG_TG}</a>
     <a href="tel:${CONFIG.phone}" class="f-call" data-i18n-aria="aria.call">${SVG_PHONE}</a>
   </div>`);
 }
@@ -300,20 +296,22 @@ function toast(msg) {
 /* =========================================================
    ARIZANI YUBORISH
    ---------------------------------------------------------
-   Hozircha: ariza matni nusxalanadi va Telegram chat ochiladi.
-   Telegram xabari har doim O'ZBEKCHA (menejer uchun bir xil),
-   mijoz tanlagan til esa alohida qatorda ko'rsatiladi.
-   Keyinchalik: Telegram bot yoki server (backend) ga ulash
-   uchun shu funksiyani o'zgartiring.
+   Ariza serverga (/api/lead → server/lead.py) yuboriladi,
+   server uni amoCRM'ga sdelka + kontakt qilib qo'shadi.
+   Menejer uchun matn har doim O'ZBEKCHA, mijoz tanlagan til
+   alohida qatorda ko'rsatiladi.
    ========================================================= */
+const LEAD_URL = "/api/lead";
 const TYPE_TITLES = { lead: "Ariza", test: "Test drayv", order: "Buyurtma", credit: "Kredit bo'yicha maslahat", contact: "Ariza (model sahifasidan)", part: "Ehtiyot qism so'rovi" };
+/* Serverga yuboradi; true — qabul qilindi, false — xato (tarmoq, server) */
 async function sendLead(data) {
-  const lines = [`🚗 ${TYPE_TITLES[data.type] || TYPE_TITLES.lead} — JAC MOTORS Andijon`];
+  const type = TYPE_TITLES[data.type] ? data.type : "lead";
+  const lines = [];
   if (data.name) lines.push(`Ism: ${data.name}`);
-  if (data.part) lines.push(`Ehtiyot qism: ${data.part}`);
-  if (data.sku) lines.push(`Artikul: ${data.sku}`);
   if (data.surname) lines.push(`Familiya: ${data.surname}`);
   if (data.phone) lines.push(`Telefon: ${data.phone}`);
+  if (data.part) lines.push(`Ehtiyot qism: ${data.part}`);
+  if (data.sku) lines.push(`Artikul: ${data.sku}`);
   if (data.model) lines.push(`Model: ${data.model}`);
   if (data.date || data.time) lines.push(`Sana: ${data.date || "kelishiladi"}, ${data.time || ""}`);
   if (data.pay) lines.push(`To'lov turi: ${data.pay}`);
@@ -321,10 +319,40 @@ async function sendLead(data) {
   if (data.note) lines.push(`Izoh: ${data.note}`);
   if (LANG !== "uz" && data.variantUz) lines.push(`Tanlangan variant: ${data.variantUz}`);
   if (LANG !== "uz") lines.push(`Mijoz tili: ${LANG_NAMES[LANG]}`);
-  const text = lines.join("\n");
-  try { await navigator.clipboard.writeText(text); } catch (e) { /* nusxalash imkoni bo'lmasa ham davom etamiz */ }
-  window.open(`https://t.me/${CONFIG.telegramUser}`, "_blank", "noopener");
+  const title = [TYPE_TITLES[type], data.part || data.model].filter(Boolean).join(" — ");
+  try {
+    const r = await fetch(LEAD_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        type, title, text: lines.join("\n"),
+        name: data.name || "", surname: data.surname || "", phone: data.phone || "",
+        page: location.href, lang: LANG, website: data.website || ""
+      })
+    });
+    return r.ok;
+  } catch (e) {
+    return false;
+  }
 }
+
+/* Formadan yuborish: tugma "Yuborilmoqda…" bo'ladi, natija toast'da.
+   Xato bo'lsa — mijozga telefon raqam ko'rsatiladi, forma tozalanmaydi. */
+async function submitLead(form, data, okMsg) {
+  const btn = $('[type="submit"]', form);
+  const label = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = t("form.sending");
+  const hp = form.elements.website;
+  const ok = await sendLead({ ...data, website: hp ? hp.value : "" });
+  btn.disabled = false;
+  btn.textContent = label;
+  toast(ok ? (okMsg || t("toast.ok")) : t("toast.fail", { phone: CONFIG.phoneText }));
+  if (ok) form.reset();
+  return ok;
+}
+/* Botlar uchun yashirin maydon (odam ko'rmaydi, to'ldirmaydi) */
+const HONEYPOT = '<input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">';
 
 /* Telefon maskasi: +998 90 123 45 67 */
 function bindPhoneMask(input) {
