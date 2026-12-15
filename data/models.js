@@ -100,7 +100,13 @@ const CARS = [
       // Dvigatel
       engineVolume: "1.8", fuel: "petrol", power: 134, fuelTank: 55, emission: "Euro 5"
     },
-    gallery: [ /* TODO: "assets/cars/m3van/gallery/1.webp", ... */ ],
+    gallery: [
+      "assets/cars/m3van/gallery/1.webp",
+      "assets/cars/m3van/gallery/2.webp",
+      "assets/cars/m3van/gallery/3.webp",
+      "assets/cars/m3van/gallery/4.webp",
+      "assets/cars/m3van/gallery/5.webp"
+    ],
     features: ["business", "bigCargo", "agile"]
   },
   {
