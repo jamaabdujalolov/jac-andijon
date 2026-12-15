@@ -3,7 +3,8 @@
    ---------------------------------------------------------
    Ma'lumot: data/parts.js (PARTS, PART_CATEGORIES).
    Qidiruv (nomi / artikul), model va turkum bo'yicha filtr.
-   "Buyurtma berish" — so'rov matnini nusxalab Telegram'ni ochadi.
+   "Buyurtma berish" — qismni pastdagi formaga tanlaydi; forma
+   ism + telefon bilan serverga (amoCRM) yuboradi.
    ========================================================= */
 
 const pEsc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -87,13 +88,28 @@ function renderPartsPage() {
       <p class="parts-count" id="partsCount" aria-live="polite"></p>
       <div class="parts-grid" id="partsGrid"></div>
 
-      <div class="parts-ask">
-        <div>
-          <h3>${t("parts.askTitle")}</h3>
-          <p>${t("parts.askText")}</p>
+      <form class="form-card parts-form" id="partsForm" novalidate>
+        <h3>${t("parts.askTitle")}</h3>
+        <p>${t("parts.askText")}</p>
+        <p class="parts-selected" id="partsSelected" hidden></p>
+        <div class="form-grid">
+          <div class="field">
+            <label for="pName">${t("form.name")}</label>
+            <input class="input" id="pName" name="name" placeholder="${t("form.name.ph")}" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="pPhone">${t("form.phone")}</label>
+            <input class="input" id="pPhone" name="phone" type="tel" inputmode="tel" placeholder="+998 __ ___ __ __" autocomplete="tel">
+          </div>
+          <div class="field full">
+            <label for="pNote">${t("form.note")}</label>
+            <textarea class="input" id="pNote" name="note" rows="3" placeholder="${t("parts.notePh")}"></textarea>
+          </div>
         </div>
-        <button type="button" class="btn btn-gradient" id="partsAskBtn">${t("parts.askBtn")}</button>
-      </div>
+        ${HONEYPOT}
+        <button type="submit" class="btn btn-gradient btn-block">${t("parts.askBtn")}</button>
+        <p class="note">${t("form.hint")}</p>
+      </form>
     </div>
   </section>`;
 
@@ -127,23 +143,47 @@ function renderPartsPage() {
     draw();
   });
 
-  // Buyurtma: Telegram xabari doim o'zbekcha
-  $("#partsGrid").addEventListener("click", async e => {
+  // "Buyurtma berish": qism tanlanadi va pastdagi formaga o'tiladi
+  // (menejer uchun matn doim o'zbekcha)
+  let picked = null;
+  const sel = $("#partsSelected");
+  $("#partsGrid").addEventListener("click", e => {
     const b = e.target.closest("[data-part]");
     if (!b) return;
     const p = PARTS.find(x => x.id === b.dataset.part);
     if (!p) return;
-    await sendLead({
-      type: "part",
+    picked = {
       part: (p.name && p.name.uz) || L(p.name),
       sku: isEmpty(p.sku) ? "" : p.sku,
       model: state.model ? carName(state.model) : (p.models || []).map(carName).join(", ")
-    });
-    toast(t("parts.toast"));
+    };
+    sel.textContent = t("parts.selected", { name: L(p.name) + (picked.sku ? ` (${picked.sku})` : "") });
+    sel.hidden = false;
+    $("#partsForm").scrollIntoView({ behavior: "smooth", block: "center" });
+    setTimeout(() => $("#pName").focus({ preventScroll: true }), 500);
   });
-  $("#partsAskBtn").addEventListener("click", async () => {
-    await sendLead({ type: "part", part: state.q.trim() || "", model: state.model ? carName(state.model) : "" });
-    toast(t("parts.toast"));
+
+  const f = $("#partsForm");
+  bindPhoneMask($("#pPhone"));
+  f.addEventListener("submit", async e => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(f));
+    const errors = [];
+    if (!data.name.trim()) errors.push(f.elements.name);
+    if (!phoneOk(data.phone)) errors.push(f.elements.phone);
+    $$(".input", f).forEach(i => i.style.borderColor = "");
+    if (errors.length) {
+      errors.forEach(i => i.style.borderColor = "#e5484d");
+      toast(t("toast.errShort"));
+      return;
+    }
+    const ok = await submitLead(f, {
+      type: "part", name: data.name.trim(), phone: data.phone, note: data.note.trim(),
+      part: picked ? picked.part : state.q.trim(),
+      sku: picked ? picked.sku : "",
+      model: picked ? picked.model : (state.model ? carName(state.model) : "")
+    }, t("parts.toast"));
+    if (ok) { picked = null; sel.hidden = true; }
   });
 
   draw();

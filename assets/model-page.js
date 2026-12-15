@@ -187,6 +187,7 @@ function renderModelPage() {
           </div>
           <button type="submit" class="btn btn-gradient">${t("model.send")}</button>
         </div>
+        ${HONEYPOT}
         <p class="note">${t("form.hint")}</p>
       </form>
     </div>
@@ -255,7 +256,7 @@ function initLightbox() {
   });
 }
 
-/* Qisqa ariza formasi: ism + telefon → Telegram (o'zbekcha) */
+/* Qisqa ariza formasi: ism + telefon → server → amoCRM */
 function initLeadForm(car) {
   const f = $("#leadForm");
   bindPhoneMask($("#lPhone"));
@@ -271,9 +272,7 @@ function initLeadForm(car) {
       toast(t("toast.errShort"));
       return;
     }
-    await sendLead({ type: "contact", name: data.name.trim(), phone: data.phone, model: car.name });
-    toast(t("toast.ok"));
-    f.reset();
+    await submitLead(f, { type: "contact", name: data.name.trim(), phone: data.phone, model: car.name });
   });
 }
 

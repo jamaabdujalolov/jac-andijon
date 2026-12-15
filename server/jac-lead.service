@@ -1,0 +1,19 @@
+[Unit]
+Description=JAC Andijon — sayt arizalarini amoCRM'ga yuborish
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/jac-lead/lead.py
+EnvironmentFile=-/etc/jac-lead.env
+DynamicUser=yes
+StateDirectory=jac-lead
+Restart=always
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
