@@ -101,7 +101,8 @@ function renderModelPage() {
   const md = $('meta[name="description"]');
   if (md) md.content = t("model.metaDesc", { name: car.name });
 
-  const images = [car.image, ...car.gallery];
+  // Galereya bo'lsa faqat o'sha rasmlar; bo'lmasa asosiy rasm ko'rsatiladi
+  const images = car.gallery.length ? car.gallery : [car.image];
   const techGroups = TECH_GROUPS
     .map(g => ({ title: g.title, rows: g.rows.filter(k => k in car.specs) }))
     .filter(g => g.rows.length);

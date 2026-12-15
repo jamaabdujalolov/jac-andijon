@@ -69,7 +69,16 @@ const CARS = [
       driverSeat: { uz: "4 yo'nalishda", ru: "В 4 направлениях", en: "4-way", zh: "4向调节" },
       colors: { uz: "Oq, qora, kumush", ru: "Белый, чёрный, серебристый", en: "White, black, silver", zh: "白色、黑色、银色" }
     },
-    gallery: [ /* TODO: "assets/cars/m3/gallery/1.webp", "assets/cars/m3/gallery/2.webp", ... */ ],
+    gallery: [
+      "assets/cars/m3/gallery/1.webp",
+      "assets/cars/m3/gallery/2.webp",
+      "assets/cars/m3/gallery/3.webp",
+      "assets/cars/m3/gallery/4.webp",
+      "assets/cars/m3/gallery/5.webp",
+      "assets/cars/m3/gallery/6.webp",
+      "assets/cars/m3/gallery/7.webp",
+      "assets/cars/m3/gallery/8.webp"
+    ],
     features: ["spacious", "economical", "family"]
   },
   {
@@ -123,7 +132,15 @@ const CARS = [
       rearSeat: { uz: "Mustaqil sozlash bilan", ru: "С независимой регулировкой", en: "Independently adjustable", zh: "可独立调节" },
       colors: { uz: "Oq, qora, kumush", ru: "Белый, чёрный, серебристый", en: "White, black, silver", zh: "白色、黑色、银色" }
     },
-    gallery: [ /* TODO: "assets/cars/m4/gallery/1.webp", ... */ ],
+    gallery: [
+      "assets/cars/m4/gallery/1.webp",
+      "assets/cars/m4/gallery/2.webp",
+      "assets/cars/m4/gallery/3.webp",
+      "assets/cars/m4/gallery/4.webp",
+      "assets/cars/m4/gallery/5.webp",
+      "assets/cars/m4/gallery/6.webp",
+      "assets/cars/m4/gallery/7.webp"
+    ],
     features: ["spacious", "comfort", "modernDesign"]
   },
   {
@@ -157,7 +174,16 @@ const CARS = [
       rearSeat: { uz: "Mustaqil sozlash bilan", ru: "С независимой регулировкой", en: "Independently adjustable", zh: "可独立调节" },
       colors: { uz: "Oq, qora, kumush, kulrang", ru: "Белый, чёрный, серебристый, серый", en: "White, black, silver, grey", zh: "白色、黑色、银色、灰色" }
     },
-    gallery: [ /* TODO: "assets/cars/sunray/gallery/1.webp", ... */ ],
+    gallery: [
+      "assets/cars/sunray/gallery/1.webp",
+      "assets/cars/sunray/gallery/2.webp",
+      "assets/cars/sunray/gallery/3.webp",
+      "assets/cars/sunray/gallery/4.webp",
+      "assets/cars/sunray/gallery/5.webp",
+      "assets/cars/sunray/gallery/6.webp",
+      "assets/cars/sunray/gallery/7.webp",
+      "assets/cars/sunray/gallery/8.webp"
+    ],
     features: ["manySeats", "highRoof", "commercial"]
   },
   {
@@ -188,7 +214,16 @@ const CARS = [
       upholstery: { uz: "Charm (qora)", ru: "Кожа (чёрная)", en: "Leather (black)", zh: "皮革（黑色）" },
       interiorColors: { uz: "Qora", ru: "Чёрный", en: "Black", zh: "黑色" }
     },
-    gallery: [ /* TODO: "assets/cars/t8/gallery/1.webp", ... */ ],
+    gallery: [
+      "assets/cars/t8/gallery/1.webp",
+      "assets/cars/t8/gallery/2.webp",
+      "assets/cars/t8/gallery/3.webp",
+      "assets/cars/t8/gallery/4.webp",
+      "assets/cars/t8/gallery/5.webp",
+      "assets/cars/t8/gallery/6.webp",
+      "assets/cars/t8/gallery/7.webp",
+      "assets/cars/t8/gallery/8.webp"
+    ],
     features: ["cargoBed", "frame", "offroad"]
   },
   {
@@ -219,7 +254,15 @@ const CARS = [
       upholstery: { uz: "Nappa charm (qora)", ru: "Кожа Наппа (чёрная)", en: "Nappa leather (black)", zh: "Nappa真皮（黑色）" },
       interiorColors: { uz: "Qora", ru: "Чёрный", en: "Black", zh: "黑色" }
     },
-    gallery: [ /* TODO: "assets/cars/t9/gallery/1.webp", ... */ ],
+    gallery: [
+      "assets/cars/t9/gallery/1.webp",
+      "assets/cars/t9/gallery/2.webp",
+      "assets/cars/t9/gallery/3.webp",
+      "assets/cars/t9/gallery/4.webp",
+      "assets/cars/t9/gallery/5.webp",
+      "assets/cars/t9/gallery/6.webp",
+      "assets/cars/t9/gallery/7.webp"
+    ],
     features: ["premiumCabin", "highPower", "modernTech"]
   },
   {
@@ -248,7 +291,16 @@ const CARS = [
       upholstery: { uz: "Haqiqiy charm + perforatsiyali eko-charm", ru: "Натуральная кожа + перфорированная экокожа", en: "Genuine leather + perforated eco-leather", zh: "真皮＋打孔环保皮" },
       interiorColors: { uz: "Qora, jigarrang", ru: "Чёрный, коричневый", en: "Black, brown", zh: "黑色、棕色" }
     },
-    gallery: [ /* TODO: "assets/cars/rf8/gallery/1.webp", ... */ ],
+    gallery: [
+      "assets/cars/rf8/gallery/1.webp",
+      "assets/cars/rf8/gallery/2.webp",
+      "assets/cars/rf8/gallery/3.webp",
+      "assets/cars/rf8/gallery/4.webp",
+      "assets/cars/rf8/gallery/5.webp",
+      "assets/cars/rf8/gallery/6.webp",
+      "assets/cars/rf8/gallery/7.webp",
+      "assets/cars/rf8/gallery/8.webp"
+    ],
     features: ["premiumComfort", "seven", "business"]
   },
   {
@@ -280,7 +332,15 @@ const CARS = [
       driverSeat: { uz: "6 yo'nalishda", ru: "В 6 направлениях", en: "6-way", zh: "6向调节" },
       colors: { uz: "Oq, qora, kumush, kulrang", ru: "Белый, чёрный, серебристый, серый", en: "White, black, silver, grey", zh: "白色、黑色、银色、灰色" }
     },
-    gallery: [ /* TODO: "assets/cars/sunrayvan/gallery/1.webp", ... */ ],
+    gallery: [
+      "assets/cars/sunrayvan/gallery/1.webp",
+      "assets/cars/sunrayvan/gallery/2.webp",
+      "assets/cars/sunrayvan/gallery/3.webp",
+      "assets/cars/sunrayvan/gallery/4.webp",
+      "assets/cars/sunrayvan/gallery/5.webp",
+      "assets/cars/sunrayvan/gallery/6.webp",
+      "assets/cars/sunrayvan/gallery/7.webp"
+    ],
     features: ["bigVolume", "logistics", "reliable"]
   },
   {
@@ -307,9 +367,13 @@ const CARS = [
       brakes: { uz: "Diskli / diskli", ru: "Дисковые / дисковые", en: "Disc / disc", zh: "盘式／盘式" }
     },
     gallery: [
-      // TODO: rasmlarni assets/cars/js8/gallery/ papkasiga qo'ying va shu yerga yozing:
-      // "assets/cars/js8/gallery/1.webp",
-      // "assets/cars/js8/gallery/2.webp",
+      "assets/cars/js8/gallery/1.webp",
+      "assets/cars/js8/gallery/2.webp",
+      "assets/cars/js8/gallery/3.webp",
+      "assets/cars/js8/gallery/4.webp",
+      "assets/cars/js8/gallery/5.webp",
+      "assets/cars/js8/gallery/6.webp",
+      "assets/cars/js8/gallery/7.webp"
     ],
     features: ["multimedia", "safety", "spacious"]
   }
