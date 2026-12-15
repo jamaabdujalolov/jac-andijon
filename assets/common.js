@@ -31,7 +31,8 @@ const BASE = document.body.dataset.base || "";
 /* Sayt ildiziga nisbatan yo'l (rasmlar, sahifalar) */
 const asset = p => /^(https?:|data:|\/)/.test(p) ? p : BASE + p;
 /* Bosh sahifadagi bo'limga havola */
-const homeLink = hash => PAGE === "home" ? hash : BASE + "index.html" + hash;
+/* (manzilda "index.html" ko'rinmasin: jacandijon.uz/#models) */
+const homeLink = hash => PAGE === "home" ? hash : (BASE || "./") + (hash === "#home" ? "" : hash);
 /* Modelning batafsil sahifasi */
 const modelUrl = car => BASE + "models/model.html?m=" + encodeURIComponent(car.slug);
 /* Yangilik sahifasi (data/news.js) */
@@ -369,9 +370,26 @@ const phoneOk = v => v.replace(/\D/g, "").length >= 12;
 /* =========================================================
    UMUMIY ISHGA TUSHIRISH — sahifa kodi boshida chaqiriladi
    ========================================================= */
+/* Manzilni toza saqlash: "/index.html" va "#home" ko'rsatilmaydi */
+function cleanUrl() {
+  const path = location.pathname.replace(/\/index\.html$/, "/");
+  const hash = location.hash === "#home" ? "" : location.hash;
+  if (path !== location.pathname || hash !== location.hash)
+    history.replaceState(null, "", path + location.search + hash);
+}
+
 function initCommon() {
+  cleanUrl();
   renderChrome();
   applyI18n();
+  // Bosh sahifada logotip: tepaga qaytadi, manzilga "#home" qo'shilmaydi
+  document.addEventListener("click", e => {
+    if (PAGE !== "home" || !e.target.closest('a[href="#home"]')) return;
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    history.replaceState(null, "", location.pathname.replace(/\/index\.html$/, "/") + location.search);
+    $("#nav") && $("#nav").classList.remove("open");
+  });
 
   // Til almashtirish — tanlov saqlanadi va sahifa shu tilda qayta ochiladi
   // Til oynasini ochish / yopish
