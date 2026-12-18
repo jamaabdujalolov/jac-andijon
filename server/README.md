@@ -30,16 +30,23 @@ cp /var/www/jac/server/lead.py /opt/jac-lead/lead.py && systemctl restart jac-le
 ```
 
 ## Caddyfile o'zgarsa
-Avval tekshirib, keyin qayta yuklash (xato bo'lsa sayt to'xtamaydi). Caddy 2.7 yoki undan yangi bo'lishi kerak (`caddy version`).
+**Diqqat:** serverdagi `/etc/caddy/Caddyfile` da **jacxorazm.uz** sayti ham bor
+(`# ---------- JAC MOTORS Xorazm` qatoridan oxirigacha). Faylni repodagi bilan to'g'ridan-to'g'ri
+almashtirmang — Xorazm sayti o'chib qoladi. Repodagi Andijon qismi + serverdagi Xorazm qismi birlashtiriladi,
+tekshiriladi, keyin qayta yuklanadi (xato bo'lsa sayt to'xtamaydi). Serverda Caddy 2.6.
 ```bash
-caddy validate --config /var/www/jac/server/Caddyfile --adapter caddyfile \
-  && cp /var/www/jac/server/Caddyfile /etc/caddy/Caddyfile && systemctl reload caddy
+cd /tmp && cp /etc/caddy/Caddyfile Caddyfile.bak-$(date +%Y%m%d) \
+  && sed -n "/^# ---------- JAC MOTORS Xorazm/,\$p" /etc/caddy/Caddyfile > xorazm.part \
+  && test -s xorazm.part \
+  && { cat /var/www/jac/server/Caddyfile; echo; cat xorazm.part; } > Caddyfile.merged \
+  && caddy validate --config Caddyfile.merged --adapter caddyfile \
+  && cp Caddyfile.merged /etc/caddy/Caddyfile && systemctl reload caddy
 ```
 Ikkalasi o'zgarsa — avval Caddyfile, keyin lead.py.
 
 ## Xavfsizlik
 - Caddyfile: xavfsizlik sarlavhalari (HSTS, nosniff, X-Frame-Options, Referrer-Policy, Permissions-Policy, CSP kuzatish rejimida).
-- Mijoz IP'si (spam limiti uchun) faqat Cloudflare IP'laridan kelgan `CF-Connecting-IP` dan olinadi (`trusted_proxies`), lead.py uni `X-Real-IP` da oladi. Cloudflare IP ro'yxati: https://www.cloudflare.com/ips/
+- Mijoz IP'si (spam limiti uchun) faqat Cloudflare IP'laridan kelgan `CF-Connecting-IP` dan olinadi (Caddyfile, `cloudflare_ips`), lead.py uni `X-Real-IP` da oladi. Cloudflare IP ro'yxati: https://www.cloudflare.com/ips/
 - Honeypot (`website` maydoni): to'ldirilgan ariza jim qabul qilinadi (`{"ok": true}`), lekin saqlanmaydi va amoCRM'ga yuborilmaydi — bot o'tdim deb o'ylaydi.
 - `/.well-known/security.txt` — `Expires` sanasi o'tmasdan yangilang.
 - Cloudflare panelida: Minimum TLS Version = 1.2, DNSSEC yoqilgan.
