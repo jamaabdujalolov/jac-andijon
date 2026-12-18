@@ -1,0 +1,5 @@
+# JAC MOTORS Andijon — xavfsizlik bo'yicha murojaat (RFC 9116)
+Contact: tel:+998742007070
+Expires: 2027-12-31T23:59:59+05:00
+Preferred-Languages: uz, ru, en
+Canonical: https://jacandijon.uz/.well-known/security.txt
