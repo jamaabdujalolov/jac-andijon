@@ -38,8 +38,9 @@ LEADS_FILE = os.path.join(DATA_DIR, "leads.jsonl")
 TZ = timezone(timedelta(hours=5))  # Toshkent vaqti
 MAX_BODY = 8192
 TYPES = {"lead", "test", "order", "credit", "contact", "part"}
-# Spamdan himoya: (nechta, necha soniyada)
-LIMIT_IP = (6, 600)
+# Spamdan himoya: (nechta, necha soniyada).
+# IP limiti juda past bo'lmasin: mobil operatorlarda ko'p mijoz bitta umumiy IP'dan chiqadi.
+LIMIT_IP = (8, 3600)
 LIMIT_PHONE = (3, 3600)
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
@@ -154,17 +155,33 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def send_error(self, code, message=None, explain=None):
+        # Python'ning standart HTML xato sahifasi o'rniga qisqa JSON (server turi oshkor bo'lmasin).
+        # Qo'llab-quvvatlanmaydigan usul (PUT, DELETE...) — 405.
+        self.close_connection = True
+        if not hasattr(self, "request_version"):
+            self.request_version = "HTTP/1.0"
+        self.reply(405 if code == 501 else code, {"ok": False})
+
     def client_ip(self):
-        # Cloudflare proxy yoqilgan bo'lsa, mijozning haqiqiy IP'si shu sarlavhada
-        cf = self.headers.get("CF-Connecting-IP", "").strip()
-        if cf:
-            return cf
-        fwd = self.headers.get("X-Forwarded-For", "")
-        return fwd.split(",")[0].strip() if fwd else self.client_address[0]
+        # Mijozning haqiqiy IP'sini Caddy X-Real-IP da beradi: Caddy uni faqat Cloudflare
+        # IP'laridan kelgan so'rovda CF-Connecting-IP dan oladi, boshqasida — ulanish IP'si.
+        # Shuning uchun bu sarlavhani tashqaridan soxtalashtirib bo'lmaydi.
+        headers = getattr(self, "headers", None)
+        if headers:
+            real = headers.get("X-Real-IP", "").strip()
+            if real:
+                return real
+            # Eski Caddyfile bilan ishlaganda (X-Real-IP yo'q) — oldingi usul
+            cf = headers.get("CF-Connecting-IP", "").strip()
+            if cf:
+                return cf
+        return self.client_address[0]
 
     def do_GET(self):
         if self.path == "/api/health":
-            return self.reply(200, {"ok": True, "amo": bool(AMO_DOMAIN and AMO_TOKEN)})
+            # Ichki tafsilot (amoCRM ulanganmi) tashqariga berilmaydi — u xizmat jurnalida.
+            return self.reply(200, {"ok": True})
         self.reply(404, {"ok": False})
 
     def do_POST(self):
